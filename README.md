@@ -12,7 +12,7 @@ The apps remain separate Android applications. No shared database is permitted.
 
 ## Source migration
 
-This repository was created separately from the original Colab-built Nexora project. Run the [Colab migration notebook](https://colab.research.google.com/github/hannaannn008/Nexora/blob/main/tools/colab_import_nexora.ipynb) and upload the latest `Nexora-Sentinel-Bridge-source.zip`. It clones this repository, filters secrets/caches/build outputs, and pushes the complete source. See [GITHUB_MIGRATION.md](GITHUB_MIGRATION.md) for the exact process.
+This repository was created separately from the original Colab-built Nexora project. Run the [Colab migration notebook](https://colab.research.google.com/github/hannaannn008/Nexora/blob/main/tools/colab_import_nexora.ipynb) and upload the latest `Nexora-Sentinel-Bridge-source-final.zip`. It clones this repository, filters secrets/caches/build outputs, and pushes the complete source. See [GITHUB_MIGRATION.md](GITHUB_MIGRATION.md) for the exact process.
 
 ## Integration contract
 
@@ -25,6 +25,7 @@ The original project uses the build scripts and Colab workflow included in the s
 ## Current status
 
 - Repository initialized with the architecture contract and Colab source-import notebook.
-- The source archive includes a signature-permission Nexora -> JARVIS recall publisher, strict daily payload validation, PYQ provenance filtering, and tests.
-- The JARVIS receiver and Sentinel AI integration are implemented in JARVIS PR #8; CI has passed, but same-certificate release and device interoperability tests remain.
+- The final source archive includes the signature-permission recall publisher, user-confirmed real-PYQ aggregate performance sharing, strict payload validation, PYQ provenance filtering, tests, and Android CI build script.
+- JARVIS PR #11 implements the matching receivers and Sentinel AI integration; exact-head CI passed. Hold Fast PR #2 adds the live focus-status publisher and its Android build passed.
+- Same-certificate release signing and physical device interoperability tests remain.
 - Full Nexora source import is still a one-time owner-authorized Colab push; the connected GitHub integration cannot push the 20 MB mixed text/binary ZIP directly.
