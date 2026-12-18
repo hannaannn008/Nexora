@@ -1,0 +1,33 @@
+MODULE 10 - Stage 4 module 3 - B4 MOCK DNA FINGERPRINT  (+ theme "Nexora Aether" added earlier in this chat)
+=====================================================================================================
+BUILT
+- s4-dna.js (engine + shareable card), s4-dna-ui.js (screen), styles/s4-dna.css. Subsection "K - Mock DNA" inside 06 Historical Intelligence
+  (adds itself to AN_SECS -> picker, prev/next, search and t20 for free). Search: index keywords only (AL entry "dna"), search engine untouched.
+- Five traits per mock, each a CALCULATED 0-100 index from measured data (formulas printed on screen under "How was this calculated?"):
+  Speed    = per-question time budget (allotted time / questions) / median active time of answered questions x100, cap 100. n>=5 timed answers.
+  Accuracy = correct / answered x100. n>=10 answered.
+  Risk     = answered / all questions x100 (boldness; a style, not a grade - stated on screen).
+  Stamina  = accuracy in last third of exam clock / accuracy in first third x100, cap 100 (thirds by time of last committed answer). n>=6 per third, >=1 correct early.
+  Recovery = % of wrong answers whose NEXT committed answer was right. n>=6 such wrong answers.
+- A trait with too little data is "n/a - insufficient data" and is NOT drawn (never 0). Radar needs >=3 valid traits, else a table with the reasons.
+- Compare: picker lists only papers of the SAME exam condition (full/part/practice/retest never mixed; interrupted papers follow the user's exclude setting).
+  Overlay radar (solid line + circles = this mock, dashed line + squares = other: never colour alone), delta table (higher / lower / about the same;
+  "same" = under 5 index points, fixed display rule). "Your mocks over time" table (latest 8).
+- Share: one offline HTML card (inline SVG radar + 5 rows). Counts and percentages only; paper name only if the box is ticked. Saved via the existing saveBlob.
+THEME (earlier): Nexora Aether - liquid-glass theme, Nexi companion, streaming coach, micro-animations (styles/aether.css, theme-engine.js). Default for fresh installs.
+
+VERIFIED (headless Chromium, real bundled backup)
+- t47_mock_dna.py 45/45: each of the 5 axes recomputed independently from the raw attempt (real paper: accuracy 70.8, risk 64, speed 100 (capped),
+  stamina 56.6 (79% -> 44%), recovery 53.8 (7 of 13)); insufficient-data paths (<10 answers, no times, no wrong answers, empty thirds); cap; screen;
+  compare + series with an in-memory clone (never saved); card download, opens offline, no script/network/image, no question text/chapters, name optional;
+  stored attempts byte-identical; no overflow and no tiny touch targets at 320/390/768; picker/prev/next; search finds it for "mock dna", "fingerprint", "stamina".
+- Regression: t20 66 subsections x3 widths PASS, t45 39/39, t46 86/86, t40, t42, t43, t44 no failures.
+- Aether theme: screenshots of home (calm/joy/worried/frozen), arena answer reaction, no page errors.
+
+NOT VERIFIED (be honest)
+- Real phone / APK: share sheet for the card, WebView rendering of the SVG, Aether performance on a low-end device.
+- Compare on REAL multi-paper data: the backup has 1 full paper + 1 retest, so the overlay/series were tested with a clone of the same paper (all deltas "about the same" by construction).
+- Index thresholds (n minimums, 5-point "same" band, speed/stamina caps) are fixed display rules, not statistically validated. Stamina mixes subject order with fatigue.
+- The report export (HTML/JSON) does not include the fingerprint yet. Aether theme: only Home/Arena/Settings/More were checked visually; the rest of the app in Aether is untested.
+
+NEXT: Stage 4 module 4 = B7 Mistake Autopsy (then A5 Brain Clock, A6 Panic Drill, A7 Rival Twin, A10 Nemesis, B8 Ghost ladder).

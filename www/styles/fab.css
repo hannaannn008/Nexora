@@ -1,0 +1,73 @@
+/* styles/fab.css - Radial Fast Action Button. Liquid-glass look built from theme variables (--a accent, --tx, --bd), so it matches every theme.
+   Only transform/opacity animate. backdrop-filter exists only while open and never in lite / reduced-motion mode. */
+body.fab-on{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+/* the classic bar stays in the DOM (the radial menu reads and clicks it) but is invisible and takes no space */
+body.fab-on nav#nv{position:fixed!important;left:-9999px!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;border:0!important;padding:0!important}
+body.exam-on #fab,body.exam-on #fab-dim,body.qv-on #fab,body.qv-on #fab-dim,body.s3-on #fab,body.s3-on #fab-dim,.fab.none{display:none!important}
+html.fab-lock,html.fab-lock body{overflow:hidden;touch-action:none}
+.fab,.fab *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.fab{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:56px;height:56px;margin-left:-28px;z-index:8;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.fab[data-open="1"]{z-index:880}
+.fab.idle:not([data-open="1"]){transform:translate3d(0,8px,0) scale(.86);opacity:.5}
+.fab-stage{position:absolute;left:28px;top:28px;width:0;height:0}
+/* ---------- orb ---------- */
+.fab-orb{position:absolute;left:0;bottom:0;width:56px;height:56px;border-radius:50%;padding:0;cursor:pointer;touch-action:none;color:var(--tx,#fff);display:grid;place-items:center;z-index:3;
+ border:1.5px solid transparent;
+ background:radial-gradient(120% 120% at 30% 16%,rgba(255,255,255,.5) 0,rgba(255,255,255,.14) 36%,transparent 62%) padding-box,linear-gradient(150deg,rgba(124,247,224,.28),rgba(16,12,40,.9) 70%) padding-box,linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.12) 50%,rgba(255,255,255,.45)) border-box;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -3px 8px rgba(0,0,0,.35),0 10px 26px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.25);
+ transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.fab-orb:active{transform:scale(.92);transition-duration:.08s}
+.fab-orb:focus-visible,.fab-n:focus-visible{outline:2px solid var(--a,#7cf7e0);outline-offset:3px}
+.fab-pulse{position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;border-radius:50%;border:2px solid var(--a,#7cf7e0);opacity:0;pointer-events:none;animation:fabpulse 3.2s ease-out infinite}
+@keyframes fabpulse{0%{transform:scale(.9);opacity:.55}70%,100%{transform:scale(1.45);opacity:0}}
+.fab[data-open="1"] .fab-pulse,body[data-lite="1"] .fab-pulse,body.nr .fab-pulse,body[data-fx=off] .fab-pulse{animation:none;opacity:0}
+.fab-bars{position:relative;width:22px;height:16px;display:block}
+.fab-bars b{position:absolute;left:0;width:22px;height:2.4px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+.fab-bars b:nth-child(1){top:0}.fab-bars b:nth-child(2){top:6.8px}.fab-bars b:nth-child(3){top:13.6px}
+.fab[data-open="1"] .fab-bars b:nth-child(1){transform:translate3d(0,6.8px,0) rotate(45deg)}
+.fab[data-open="1"] .fab-bars b:nth-child(2){opacity:0;transform:scaleX(.2)}
+.fab[data-open="1"] .fab-bars b:nth-child(3){transform:translate3d(0,-6.8px,0) rotate(-45deg)}
+.fab[data-open="1"] .fab-orb{box-shadow:inset 0 1px 1px rgba(255,255,255,.65),inset 0 -3px 8px rgba(0,0,0,.35),0 10px 26px rgba(0,0,0,.5),0 0 22px var(--a,#7cf7e0)}
+/* ---------- dim ---------- */
+.fab-dim{position:fixed;top:0;right:0;bottom:0;left:0;z-index:860;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;touch-action:none;transition:opacity .28s ease,visibility 0s .28s}
+.fab-dim.on{opacity:1;visibility:visible;transition-delay:0s}
+/* ---------- glass fan (semi-circle) ---------- */
+.fab-fan{position:absolute;left:calc(var(--rf,190px)*-1);top:calc(var(--rf,190px)*-1);width:var(--wf,380px);height:var(--wf,380px);border-radius:50%;clip-path:inset(0 0 50% 0);pointer-events:none;z-index:0;
+ background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.03) 0,rgba(255,255,255,.10) 55%,rgba(255,255,255,.04) 100%),rgba(14,12,36,.74);
+ box-shadow:inset 0 2px 2px rgba(255,255,255,.28),inset 0 0 0 1.5px rgba(255,255,255,.14);
+ transform:scale(.12);opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .25s,visibility 0s .5s}
+.fab[data-open="1"] .fab-fan{transform:scale(1);opacity:1;visibility:visible;transition-delay:0s;backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+body[data-lite="1"] .fab[data-open="1"] .fab-fan,body.nr .fab[data-open="1"] .fab-fan,body[data-fx=off] .fab[data-open="1"] .fab-fan{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,12,36,.94)}
+.fab-menu{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
+/* ---------- nodes (liquid-glass droplets) ---------- */
+.fab-n{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;padding:0;cursor:pointer;color:var(--tx,#fff);display:grid;place-items:center;overflow:visible;touch-action:none;
+ border:1.5px solid transparent;
+ background:radial-gradient(120% 120% at 30% 16%,rgba(255,255,255,.42) 0,rgba(255,255,255,.1) 38%,transparent 62%) padding-box,linear-gradient(150deg,rgba(124,247,224,.22),rgba(16,12,40,.9) 75%) padding-box,linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 50%,rgba(255,255,255,.4)) border-box;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,0,0,.3),0 6px 16px rgba(0,0,0,.45);
+ transform:translate3d(0,0,0) scale(.3);opacity:0;visibility:hidden;
+ transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .2s,box-shadow .2s,visibility 0s .5s}
+.fab-n.fab-out{left:-27px;top:-27px;width:54px;height:54px}
+.fab[data-open="1"] .fab-n{transform:translate3d(calc(var(--x)*1px),calc(var(--y)*1px),0) scale(1);opacity:1;visibility:visible;transition-delay:calc(var(--i,0)*26ms),0s,0s,0s}
+.fab[data-open="1"] .fab-n.hot{transform:translate3d(calc(var(--x)*1px),calc(var(--y)*1px),0) scale(1.22);transition-delay:0s;z-index:4;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -2px 6px rgba(0,0,0,.25),0 0 24px var(--a,#7cf7e0),0 8px 20px rgba(0,0,0,.5)}
+.fab-n:active{transition-duration:.1s}
+.fab-gl{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;pointer-events:none}
+.fab-out .fab-ic{font-size:20px;line-height:1}.fab-out small{font-size:9.5px;margin-top:2px;font-weight:600;letter-spacing:.01em}
+.fab-n.cur{border-color:transparent;background:radial-gradient(120% 120% at 30% 16%,rgba(255,255,255,.5) 0,rgba(255,255,255,.12) 38%,transparent 62%) padding-box,linear-gradient(150deg,rgba(124,247,224,.55),rgba(16,12,40,.9) 80%) padding-box,linear-gradient(135deg,var(--a,#7cf7e0),rgba(255,255,255,.2) 55%,var(--a,#7cf7e0)) border-box}
+.fab-n.cur small::after{content:" ●";font-size:7px;vertical-align:1px;color:var(--a,#7cf7e0)}
+.fab-n.off{opacity:.45!important}
+/* ---------- tooltip pill ---------- */
+.fab-tip{position:absolute;left:0;top:0;z-index:6;padding:5px 11px;border-radius:99px;font:600 12px/1.2 inherit;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;transform:translate(-50%,0);transition:opacity .15s;
+ background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06)),rgba(12,10,32,.92);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25)}
+.fab-tip.on{opacity:1}
+/* ---------- gooey droplets: blobs travel with the nodes; the goo filter runs only during the morph ---------- */
+.fab-goo{position:absolute;left:calc(var(--rf,190px)*-1);top:calc(var(--rf,190px)*-1);width:var(--wf,380px);height:var(--hf,224px);pointer-events:none;z-index:1;opacity:0;visibility:hidden}
+.fab.anim .fab-goo{opacity:1;visibility:visible;filter:url(#fabGoo)}
+.fab-b{position:absolute;left:calc(var(--rf,190px) - 23px);top:calc(var(--rf,190px) - 23px);width:46px;height:46px;border-radius:50%;background:var(--a,#7cf7e0);opacity:.55;transform:translate3d(0,0,0) scale(.3);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.fab-b.fab-bout{left:calc(var(--rf,190px) - 27px);top:calc(var(--rf,190px) - 27px);width:54px;height:54px}
+.fab[data-open="1"] .fab-b{transform:translate3d(calc(var(--x)*1px),calc(var(--y)*1px),0) scale(1)}
+body[data-lite="1"] .fab.anim .fab-goo,body.nr .fab.anim .fab-goo,body[data-fx=off] .fab.anim .fab-goo{filter:none;opacity:0}
+/* ---------- reduced motion ---------- */
+body.nr .fab,body.nr .fab *,body[data-fx=off] .fab *,body.nr .fab-dim,body[data-fx=off] .fab-dim{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}
+/* ---------- Aether: extra glow ---------- */
+:root[data-t=aether] .fab-orb{background:radial-gradient(120% 120% at 30% 16%,rgba(255,255,255,.55) 0,rgba(255,255,255,.14) 36%,transparent 62%) padding-box,linear-gradient(150deg,rgba(124,247,224,.4),rgba(167,139,250,.5) 45%,rgba(14,10,36,.92) 85%) padding-box,linear-gradient(135deg,rgba(255,255,255,.85),rgba(124,247,224,.2) 50%,rgba(255,143,216,.55)) border-box}

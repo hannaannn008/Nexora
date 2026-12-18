@@ -1,0 +1,12 @@
+NEXORA JEE - STATUS AFTER STAGE 3.5
+Delivered: nexora-jee-stage3-5.zip (everything from Stage 3 kept). New files: js/nav-back.js, js/qp-ui.js, styles/qp.css,
+tests t42/t43/t44, reports MODULE_6/7, NEXORA_MASTER_PLAN.txt (the single file to upload next time).
+Small edits: js/s3-ui.js (search panel uses the back system), index.html (script/style tags).
+
+DONE THIS STAGE: N2 back button / edge-swipe navigation | N1 question panel + enlarged viewer with Next/Previous.
+TESTS: t42 24/24, t43 39/39, t44 PASS. Regression PASS: t10 (exam back guard), t20, t22, t32, t33, t34 (24/24), t35, t40, t41.
+NOT VERIFIED: real Android phone/APK (hardware Back, edge swipe, pinch zoom); themes other than Nexora Quantum.
+
+NEXT (see NEXORA_MASTER_PLAN.txt section 9): Stage 4, module 1 = Auto-Confidence from behaviour, then Exam Replay Theater,
+Mock DNA, Mistake Autopsy, Brain Clock, Panic Drill, Rival Twin, Nemesis Mock, Ghost ladder.
+Say "go Stage 4" to continue. A report file and the zip follow every module.

@@ -1,0 +1,34 @@
+/* styles/s4-replay.css - Stage 4 module 2 (B1) Replay Theater. Uses the active theme's variables. Rules: no sideways overflow at 320 px,
+   touch targets >= 44 px, status never by colour alone (symbol + word + border style), no animated layers (playback only changes text/attributes). */
+.s4t-stage{margin-bottom:6px}
+.s4t-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.s4t-b{border:1px solid var(--bd);border-radius:12px;padding:8px 10px;min-width:0;background:var(--gl)}
+.s4t-b .sub{overflow-wrap:anywhere;font-size:11.5px}
+.s4t-big{font-size:clamp(16px,4.8vw,26px);font-weight:800;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.s4t-strip{width:100%;height:auto;display:block;margin:12px 0 2px;cursor:pointer;touch-action:manipulation}
+.s4t-rg{width:100%;min-height:44px;margin:2px 0;box-sizing:border-box}
+.s4t-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}
+.s4t-ctl .an-b{min-width:44px;min-height:44px}
+.s4t-pp{flex:1 1 110px}
+.s4t-sp{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+.s4t-sp .an-in{min-width:76px}
+.s4t-pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;margin:14px 0 8px}
+.s4c{min-height:44px;min-width:0;padding:2px 0;border:1px dashed var(--bd);border-radius:9px;background:transparent;color:var(--mu);font:inherit;font-size:11px;line-height:1.15;text-align:center;cursor:pointer;touch-action:manipulation}
+.s4c b{display:block;font-size:13px;color:var(--tx)}
+.s4c i{display:block;font-style:normal;font-size:14px}
+.s4c.v{border-style:solid;border-color:var(--mu)}
+.s4c.a{border-style:solid;border-color:var(--ok);color:var(--ok)}
+.s4c.m{border-width:2px;border-style:double}
+.s4c.cur{outline:3px solid var(--a);outline-offset:1px;border-style:solid;border-width:2px}
+.s4t-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mu);margin-bottom:8px}
+.s4t-capbox{border-top:1px solid var(--bd);margin-top:10px;padding-top:8px}
+.s4t-ch{font-weight:700;margin-bottom:4px}
+.s4t-ev{display:grid;grid-template-columns:52px 20px minmax(0,1fr);gap:6px;padding:5px 0;border-top:1px solid var(--bd);font-size:13px;overflow-wrap:anywhere}
+.s4t-ev:first-child{border-top:0}
+.s4t-ev.now{font-weight:700}
+.s4t-ts{color:var(--mu);font-variant-numeric:tabular-nums;font-size:12px}
+.s4t-f{display:block;margin:8px 0}.s4t-f span{display:block;font-size:12.5px;color:var(--mu);margin-bottom:4px}
+.s4t-f .an-in,.s4t-cu .an-in{width:100%;box-sizing:border-box}
+.s4t-cu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.s4t-cu[hidden]{display:none}
+.s4t-cu span{display:block;font-size:12.5px;color:var(--mu);margin-bottom:4px}
+@media(max-width:359px){.s4t-top{grid-template-columns:1fr}.s4t-big{font-size:22px}}

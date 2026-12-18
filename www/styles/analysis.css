@@ -1,0 +1,65 @@
+/* styles/analysis.css — After-Exam Analysis (7 sections). Uses the active theme's variables, so it follows every theme.
+   Rules: no horizontal page overflow (wide content scrolls inside its own container), touch targets >= 44px,
+   selection is never shown by colour alone (bold + marker), no animated layers (keeps scrolling smooth). */
+.an-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.an-head .an-b{margin-left:auto}
+.an-nav{margin:6px 0 10px}
+.an-row{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.an-row::-webkit-scrollbar{display:none}
+.an-b{flex:0 0 auto;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);font:inherit;font-size:13px;line-height:1.2;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.an-b.sel{border-color:var(--a);color:var(--a);font-weight:800;box-shadow:inset 0 -3px 0 var(--a)}
+.an-b.sel::before{content:"▸ ";font-weight:800}
+.an-b b{font-weight:800;margin-right:2px}
+.an-t{min-height:40px;padding:6px 10px;font-size:12.5px}
+.an-h2{font-weight:800;margin:4px 2px 6px;font-size:15px}
+.an-body{min-width:0}
+.an-card .t1{margin-bottom:6px}
+.an-bd{font-weight:400}
+.an-how{margin-top:8px}
+.an-how summary{font-weight:600;font-size:12.5px;min-height:40px}
+.an-how div{font-size:12.5px;color:var(--mu);line-height:1.45}
+.an-kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.an-kgrid .g,.an-kpi{margin:0}
+.an-kpi{padding:12px}
+.an-kv{font-size:22px;line-height:1.15;margin:2px 0}
+.an-kk{margin-top:4px;line-height:1.9}
+.an-hero{text-align:left}
+.an-big{font-size:38px;color:var(--a);line-height:1.1}
+.an-big span{font-size:18px;color:var(--mu)}
+.an-legend .pill{margin:2px 4px 2px 0}
+.an-two{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:640px){.an-two{grid-template-columns:1fr 1fr;gap:12px}.an-kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.an-find{padding:8px 0;border-top:1px solid var(--bd)}
+.an-find:first-of-type{border-top:0}
+.an-pend{border-style:dashed}
+.an-empty{text-align:left}
+.an-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.an-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.an-foot{margin-top:8px}
+.an-msg{border-color:var(--a)}
+.an-in{min-height:44px;max-width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);font:inherit;font-size:14px}
+.an-filter{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.an-filter .an-in{flex:1;min-width:0}
+.an-filters{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.an-filters label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mu)}
+.an-chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;min-height:44px}
+.an-chk input{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+.an-leg{margin:8px 0}
+.an-leg>div{padding:6px 8px 12px;overflow-x:hidden}
+/* bars: value is always printed next to the bar (not colour alone) */
+.an-bars{display:flex;flex-direction:column;gap:7px;margin:6px 0}
+.an-brow{display:grid;grid-template-columns:minmax(74px,32%) 1fr auto;gap:8px;align-items:center;font-size:12.5px}
+.an-bl{overflow-wrap:anywhere}
+.an-bt{height:12px;border-radius:7px;background:var(--gl);border:1px solid var(--bd);overflow:hidden}
+.an-bf{height:100%;background:var(--a)}
+.an-bv{font-size:12px;color:var(--mu);white-space:nowrap;text-align:right}
+/* replay */
+.an-replay{max-height:60vh;overflow-y:auto;border:1px solid var(--bd);border-radius:12px;padding:4px 8px;margin:8px 0}
+.an-ev{padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px;overflow-wrap:anywhere}
+.an-ev:last-child{border-bottom:0}
+.an-et{display:inline-block;min-width:44px;font-variant-numeric:tabular-nums;color:var(--mu);font-size:12px}
+.an-card table{min-width:0;width:100%}
+.an-card .wrap{max-width:100%}
+.an-card td,.an-card th{font-size:12.5px;vertical-align:top}
+.an-card select.an-in{max-width:170px}
+@media(prefers-reduced-motion:reduce){.an-b{transition:none}}

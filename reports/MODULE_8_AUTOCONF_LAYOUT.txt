@@ -1,0 +1,56 @@
+MODULE 8 REPORT - Stage 4 module 1: B2 AUTO-CONFIDENCE FROM BEHAVIOUR  +  L1 ANALYSIS LAYOUT v2
+=====================================================================================================
+Requested: (1) "do the next part" = master-file NEXT pointer (B2); (2) the After-Exam Analysis screen felt congested - make it
+breathable, hierarchical, structured, easy to reach; (3) do not alter the intelligent search bar; (4) add all this to the master plan.
+
+WHAT WAS BUILT
+A. B2 Auto-Confidence (new subsection "K - Auto-confidence" inside 03 Time & Exam Behaviour; also found by search)
+  - www/js/s4-engines.js: S4.autoconf(N). No clicks needed. For every ANSWERED question with recorded time:
+      typical time = median active time of answered questions in the same subject (>=5), else whole paper (>=5)
+      hesitation signals: >1.5x typical time | answer changed | marked for review or cleared | opened 3+ times
+      0 signals & <=1.0x typical = Probably sure; 0 signals & slower = Unclear; 1 = Hesitant; 2+ = Probable guess.
+    (fast+unchanged = sure; long+changed = guess, exactly as the idea list says.)
+  - Screen: tier tiles (symbol + word + count + accuracy), share bar, Overconfidence check (sure but wrong, marks lost, tappable
+    Q buttons), Lucky-guess check (guess but right, marks that may not repeat), "Does your behaviour predict being right?"
+    (sure vs hesitant accuracy, +/-10 pt band called weak), by-subject table, "Across your mocks" (only papers with the SAME exam
+    condition), "How the rules work" with every threshold printed.
+  - Enlarged question viewer (N1) gets one extra line "Behaviour signal" for the question (inferred).
+  - Search: keywords for the new subsection added to the search index dictionary (data only).
+  - Honesty (master rules 5-8): all tiers labelled INFERRED (rule-based) and called "probable"; correct/wrong counts per tier are
+    measured; <10 answered questions, <60% with recorded time, or <5 questions in a tier -> "insufficient data" instead of a claim.
+B. Layout v2 (www/js/an-layout.js + www/styles/an-layout.css) - presentation only, nothing removed
+  - Header: one status line, one meta line, three equal action buttons (Search this paper / Question panel / Export report).
+  - Sections: 7-tile wrapping grid (no sideways scrolling, nothing cut off).
+  - Sticky context bar: "02 - Performance Diagnostics  2 of 9" + [<] [subsection picker] [>]; < > continue across sections.
+  - Summary regrouped under "Where the marks went / Strengths & weaknesses / What to do next"; legend folded to one line; all
+    original cards kept (test checks each title). More padding/spacing for every analysis card and table.
+  - Pattern documented as Section 12 of the master file so later modules reuse it.
+C. Search left functionally untouched: S3 engine and panel files unchanged except the one keyword entry; "Search this paper" still
+   calls S3.open({ctx:MTA}) with class s3-ah (it moved from the old title row into the action row).
+D. Master file updated: header/pointer (NEXT = B1 Replay Theater), rules 15-16, code map, Stage 4 done list, not-verified list,
+   test notes, new Section 12.
+
+HOW VERIFIED (headless Chromium, your real bundled backup, file:// build)
+  t45 NEW 39/39 PASS: engine truth recomputed independently, tier sums, sure&wrong / guess&correct filters, marks-lost sum,
+      insufficient-data paths (0 answers, no timing), screen content, inferred badge, viewer line + Back, 7 tiles inside the
+      screen at 320/390/768 with no overflow and nav not fixed, 3 actions >=44 px, Summary regroup keeps all cards, picker lists
+      every subsection of all 7 sections, picking closes picker, next/prev cross sections, prev disabled at start, sticky bar
+      stays at top when scrolled, tile switch + Back, search button opens panel, search "overconfidence" finds the new screen.
+  t20 PASS: 64 subsections x 320/390/768 px, 0 problems, 0 page errors (was 63; +1 new).
+  t42 24/24, t43 39/39, t44 PASS, t34 24/24, t22 PASS, t32/t33/t35 clean (no BAD/ERRS), t40/t41 clean.
+  t40 output identical to the pre-change baseline except: search index +1 item (the new subsection), timings, Summary text length.
+  Real paper result (JEE Main 2025 23 Jan Shift 2, 48 answered): 23 probably sure (16 right), 12 unclear (10), 10 hesitant (7),
+      3 guess (1); 7 of the 23 sure answers were wrong = 35 marks lost; behaviour gap 8 pts -> "weak" in this paper.
+  Screenshots checked at 320 and 390 px (header, grid, picker open, Auto-confidence page).
+  Two bugs found and fixed while testing: (a) <nav> tag inherited the bottom-bar CSS and floated the grid to the screen bottom -> now a div;
+  (b) top-level const S4 is not a window property, so the viewer line was silently missing -> uses typeof S4.
+
+NOT VERIFIED / LIMITS (be honest)
+  - Real Android phone (touch feel, sticky bar with keyboard/rotation, WebView). Themes other than Nexora Quantum not visually checked.
+  - "Across your mocks" untested on real multi-paper data (backup has 1 full paper + 1 retest).
+  - Thresholds are fixed display rules, not statistically validated; hesitation can also be careful checking.
+  - Pre-existing stale tests t10.py and t21_part1_untested.py fail identically on the ORIGINAL zip (not caused by this work).
+  - HTML/JSON report export does not yet include the Auto-confidence numbers.
+  - The small dot separator in the meta line can wrap to the start of a line at 320 px (cosmetic).
+
+NEXT: Stage 4 module 2 = B1 Exam Replay Theater (scrubbable 180-minute timeline), then B4 Mock DNA, B7 Mistake Autopsy.

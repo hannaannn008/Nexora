@@ -1,0 +1,543 @@
+{
+ "name": "JEE Main 2025 — 22 Jan Shift 1",
+ "date": "2025-01-22",
+ "shift": "Shift 1",
+ "duration": 180,
+ "marks": {
+  "mcq": [
+   4,
+   -1
+  ],
+  "num": [
+   4,
+   -1
+  ]
+ },
+ "questions": {
+  "1": {
+   "s": "Mathematics",
+   "ch": "Sequences and Series",
+   "tp": "Geometric progression",
+   "ty": "mcq",
+   "a": 4
+  },
+  "2": {
+   "s": "Mathematics",
+   "ch": "Differential Equations",
+   "tp": "Linear differential equation (dx/dy form)",
+   "ty": "mcq",
+   "a": 3
+  },
+  "3": {
+   "s": "Mathematics",
+   "ch": "Statistics and Probability",
+   "tp": "Conditional probability",
+   "ty": "mcq",
+   "a": 2
+  },
+  "4": {
+   "s": "Mathematics",
+   "ch": "Complex Numbers and Quadratic Equations",
+   "tp": "Logarithmic / quadratic equation, product of roots",
+   "ty": "mcq",
+   "a": 1
+  },
+  "5": {
+   "s": "Mathematics",
+   "ch": "Coordinate Geometry",
+   "tp": "Reflection in a line, centroid",
+   "ty": "mcq",
+   "a": 4
+  },
+  "6": {
+   "s": "Mathematics",
+   "ch": "Integral Calculus",
+   "tp": "Definite integrals with tan powers",
+   "ty": "mcq",
+   "a": 2
+  },
+  "7": {
+   "s": "Mathematics",
+   "ch": "Coordinate Geometry",
+   "tp": "Parabola and circle, area of triangle",
+   "ty": "mcq",
+   "a": 3
+  },
+  "8": {
+   "s": "Mathematics",
+   "ch": "Three Dimensional Geometry",
+   "tp": "Shortest distance between skew lines",
+   "ty": "mcq",
+   "a": 1
+  },
+  "9": {
+   "s": "Mathematics",
+   "ch": "Limits, Continuity and Differentiability",
+   "tp": "Functional equation and derivative",
+   "ty": "mcq",
+   "a": 1
+  },
+  "10": {
+   "s": "Mathematics",
+   "ch": "Permutations and Combinations",
+   "tp": "Selection with ordering condition",
+   "ty": "mcq",
+   "a": 1
+  },
+  "11": {
+   "s": "Mathematics",
+   "ch": "Trigonometry",
+   "tp": "Inverse trigonometric functions, range",
+   "ty": "mcq",
+   "a": 2
+  },
+  "12": {
+   "s": "Mathematics",
+   "ch": "Integral Calculus",
+   "tp": "Area under curve with functional equation",
+   "ty": "mcq",
+   "a": 1
+  },
+  "13": {
+   "s": "Mathematics",
+   "ch": "Integral Calculus",
+   "tp": "Area between circle and parabola",
+   "ty": "mcq",
+   "a": 2
+  },
+  "14": {
+   "s": "Mathematics",
+   "ch": "Coordinate Geometry",
+   "tp": "Hyperbola: foci and latus rectum",
+   "ty": "mcq",
+   "a": 4
+  },
+  "15": {
+   "s": "Mathematics",
+   "ch": "Sequences and Series",
+   "tp": "Telescoping series, infinite sum",
+   "ty": "mcq",
+   "a": 2
+  },
+  "16": {
+   "s": "Mathematics",
+   "ch": "Statistics and Probability",
+   "tp": "Mean and variance of a random variable",
+   "ty": "mcq",
+   "a": 4
+  },
+  "17": {
+   "s": "Mathematics",
+   "ch": "Sets, Relations and Functions",
+   "tp": "Equivalence relations",
+   "ty": "mcq",
+   "a": 2
+  },
+  "18": {
+   "s": "Mathematics",
+   "ch": "Coordinate Geometry",
+   "tp": "Intersection of two circles",
+   "ty": "mcq",
+   "a": 2
+  },
+  "19": {
+   "s": "Mathematics",
+   "ch": "Sets, Relations and Functions",
+   "tp": "Counting coprime fractions",
+   "ty": "mcq",
+   "a": 2
+  },
+  "20": {
+   "s": "Mathematics",
+   "ch": "Complex Numbers and Quadratic Equations",
+   "tp": "Unit-circle complex numbers, modulus",
+   "ty": "mcq",
+   "a": 2
+  },
+  "21": {
+   "s": "Mathematics",
+   "ch": "Matrices and Determinants",
+   "tp": "Determinant of adjoint",
+   "ty": "num",
+   "a": 34
+  },
+  "22": {
+   "s": "Mathematics",
+   "ch": "Binomial Theorem",
+   "tp": "Sum of binomial coefficients",
+   "ty": "num",
+   "a": 2035
+  },
+  "23": {
+   "s": "Mathematics",
+   "ch": "Vector Algebra",
+   "tp": "Projection vector, area of parallelogram",
+   "ty": "num",
+   "a": 16
+  },
+  "24": {
+   "s": "Mathematics",
+   "ch": "Limits, Continuity and Differentiability",
+   "tp": "Differentiability of piecewise function and area",
+   "ty": "num",
+   "a": 34
+  },
+  "25": {
+   "s": "Mathematics",
+   "ch": "Three Dimensional Geometry",
+   "tp": "Intersecting lines, foot of perpendicular",
+   "ty": "num",
+   "a": 216
+  },
+  "26": {
+   "s": "Physics",
+   "ch": "Electrostatics",
+   "tp": "Charged particle between parallel plates",
+   "ty": "mcq",
+   "a": 3
+  },
+  "27": {
+   "s": "Physics",
+   "ch": "Current Electricity",
+   "tp": "EMF and internal resistance in parallel",
+   "ty": "mcq",
+   "a": 2
+  },
+  "28": {
+   "s": "Physics",
+   "ch": "Rotational Motion",
+   "tp": "Moment of inertia of disc with cavity",
+   "ty": "mcq",
+   "a": 4
+  },
+  "29": {
+   "s": "Physics",
+   "ch": "Properties of Solids and Liquids",
+   "tp": "Calorimetry: ice to steam",
+   "ty": "mcq",
+   "a": 1
+  },
+  "30": {
+   "s": "Physics",
+   "ch": "Dual Nature of Matter and Radiation",
+   "tp": "de Broglie wavelength in Bohr orbits",
+   "ty": "mcq",
+   "a": 4
+  },
+  "31": {
+   "s": "Physics",
+   "ch": "Work, Energy and Power",
+   "tp": "Vertical circular motion, kinetic energy",
+   "ty": "mcq",
+   "a": 2
+  },
+  "32": {
+   "s": "Physics",
+   "ch": "Optics",
+   "tp": "Silvered thick lens, object at image",
+   "ty": "mcq",
+   "a": 4
+  },
+  "33": {
+   "s": "Physics",
+   "ch": "Electronic Devices",
+   "tp": "Forward-biased diode",
+   "ty": "mcq",
+   "a": 4
+  },
+  "34": {
+   "s": "Physics",
+   "ch": "Current Electricity",
+   "tp": "Potentiometer circuit",
+   "ty": "mcq",
+   "a": 4
+  },
+  "35": {
+   "s": "Physics",
+   "ch": "Gravitation",
+   "tp": "Gravitational force with cavity",
+   "ty": "mcq",
+   "a": 1
+  },
+  "36": {
+   "s": "Physics",
+   "ch": "Oscillations and Waves",
+   "tp": "Closed and open organ pipes",
+   "ty": "mcq",
+   "a": 4
+  },
+  "37": {
+   "s": "Physics",
+   "ch": "Units and Measurements",
+   "tp": "Dimensions of B/μ0",
+   "ty": "mcq",
+   "a": 3
+  },
+  "38": {
+   "s": "Physics",
+   "ch": "Electrostatics",
+   "tp": "Gauss's law: flux through cube",
+   "ty": "mcq",
+   "a": 4
+  },
+  "39": {
+   "s": "Physics",
+   "ch": "Experimental Skills",
+   "tp": "Vernier callipers",
+   "ty": "mcq",
+   "a": 3
+  },
+  "40": {
+   "s": "Physics",
+   "ch": "Dual Nature of Matter and Radiation",
+   "tp": "Photoelectric effect, work function",
+   "ty": "mcq",
+   "a": 3
+  },
+  "41": {
+   "s": "Physics",
+   "ch": "Properties of Solids and Liquids",
+   "tp": "Stefan's law, radiated energy",
+   "ty": "mcq",
+   "a": 2
+  },
+  "42": {
+   "s": "Physics",
+   "ch": "Optics",
+   "tp": "Combination of lenses, power",
+   "ty": "mcq",
+   "a": 4
+  },
+  "43": {
+   "s": "Physics",
+   "ch": "Optics",
+   "tp": "Young's double slit in a medium",
+   "ty": "mcq",
+   "a": 2
+  },
+  "44": {
+   "s": "Physics",
+   "ch": "Electrostatics",
+   "tp": "Capacitor with dielectric: charge and energy",
+   "ty": "mcq",
+   "a": 1
+  },
+  "45": {
+   "s": "Physics",
+   "ch": "Current Electricity",
+   "tp": "Resistivity vs temperature",
+   "ty": "mcq",
+   "a": 4
+  },
+  "46": {
+   "s": "Physics",
+   "ch": "Optics",
+   "tp": "Convex mirror, image acceleration",
+   "ty": "num",
+   "a": 8
+  },
+  "47": {
+   "s": "Physics",
+   "ch": "Properties of Solids and Liquids",
+   "tp": "Soap bubbles in contact",
+   "ty": "num",
+   "a": 4
+  },
+  "48": {
+   "s": "Physics",
+   "ch": "Rotational Motion",
+   "tp": "Angular momentum of a particle about another",
+   "ty": "num",
+   "a": 90
+  },
+  "49": {
+   "s": "Physics",
+   "ch": "Properties of Solids and Liquids",
+   "tp": "Thermal conduction in steady state",
+   "ty": "num",
+   "a": 40
+  },
+  "50": {
+   "s": "Physics",
+   "ch": "Kinematics",
+   "tp": "Projectile motion, ratio of heights",
+   "ty": "num",
+   "a": 5
+  },
+  "51": {
+   "s": "Chemistry",
+   "ch": "Atomic Structure",
+   "tp": "Bohr radius of He⁺",
+   "ty": "mcq",
+   "a": 2
+  },
+  "52": {
+   "s": "Chemistry",
+   "ch": "Basic Principles of Organic Chemistry (GOC)",
+   "tp": "Geometrical isomerism",
+   "ty": "mcq",
+   "a": 2
+  },
+  "53": {
+   "s": "Chemistry",
+   "ch": "Chemical Thermodynamics",
+   "tp": "First law, adiabatic stirring",
+   "ty": "mcq",
+   "a": 3
+  },
+  "54": {
+   "s": "Chemistry",
+   "ch": "Classification of Elements and Periodicity",
+   "tp": "Electronegativity order",
+   "ty": "mcq",
+   "a": 4
+  },
+  "55": {
+   "s": "Chemistry",
+   "ch": "d- and f-Block Elements",
+   "tp": "Lanthanoid ions with 4f⁷",
+   "ty": "mcq",
+   "a": 3
+  },
+  "56": {
+   "s": "Chemistry",
+   "ch": "Hydrocarbons",
+   "tp": "Acidic hydrogen of propyne",
+   "ty": "mcq",
+   "a": 3
+  },
+  "57": {
+   "s": "Chemistry",
+   "ch": "Organic Compounds Containing Oxygen",
+   "tp": "Fehling's test",
+   "ty": "mcq",
+   "a": 2
+  },
+  "58": {
+   "s": "Chemistry",
+   "ch": "Redox Reactions and Electrochemistry",
+   "tp": "Electrolytic preparation of H₂S₂O₈",
+   "ty": "mcq",
+   "a": 4
+  },
+  "59": {
+   "s": "Chemistry",
+   "ch": "Organic Compounds Containing Halogens",
+   "tp": "SN1 / SN2 reactivity",
+   "ty": "mcq",
+   "a": 2
+  },
+  "60": {
+   "s": "Chemistry",
+   "ch": "Biomolecules and Polymers",
+   "tp": "Vitamins",
+   "ty": "mcq",
+   "a": 2
+  },
+  "61": {
+   "s": "Chemistry",
+   "ch": "Classification of Elements and Periodicity",
+   "tp": "Periodic trends matching",
+   "ty": "mcq",
+   "a": 1
+  },
+  "62": {
+   "s": "Chemistry",
+   "ch": "Chemical Kinetics",
+   "tp": "Radioactive decay: half-life and temperature",
+   "ty": "mcq",
+   "a": 1
+  },
+  "63": {
+   "s": "Chemistry",
+   "ch": "Organic Compounds Containing Nitrogen",
+   "tp": "Diazonium salt reaction sequence",
+   "ty": "mcq",
+   "a": 3
+  },
+  "64": {
+   "s": "Chemistry",
+   "ch": "Basic Principles of Organic Chemistry (GOC)",
+   "tp": "Counting stereoisomers",
+   "ty": "mcq",
+   "a": 3
+  },
+  "65": {
+   "s": "Chemistry",
+   "ch": "Equilibrium",
+   "tp": "Kp for CO₂ + C ⇌ 2CO",
+   "ty": "mcq",
+   "a": 1
+  },
+  "66": {
+   "s": "Chemistry",
+   "ch": "Redox Reactions and Electrochemistry",
+   "tp": "Faraday's laws, aluminium deposit",
+   "ty": "mcq",
+   "a": 2
+  },
+  "67": {
+   "s": "Chemistry",
+   "ch": "Basic Principles of Organic Chemistry (GOC)",
+   "tp": "IUPAC nomenclature",
+   "ty": "mcq",
+   "a": 3
+  },
+  "68": {
+   "s": "Chemistry",
+   "ch": "Coordination Compounds",
+   "tp": "Crystal field stabilisation energy",
+   "ty": "mcq",
+   "a": 4
+  },
+  "69": {
+   "s": "Chemistry",
+   "ch": "Solutions",
+   "tp": "Colligative properties: boiling point order",
+   "ty": "mcq",
+   "a": 4
+  },
+  "70": {
+   "s": "Chemistry",
+   "ch": "Coordination Compounds",
+   "tp": "Magnetic behaviour and geometry of Ni complexes",
+   "ty": "mcq",
+   "a": 3
+  },
+  "71": {
+   "s": "Chemistry",
+   "ch": "Chemical Bonding and Molecular Structure",
+   "tp": "Linear molecules/ions (VSEPR)",
+   "ty": "num",
+   "a": 6
+  },
+  "72": {
+   "s": "Chemistry",
+   "ch": "Chemical Kinetics",
+   "tp": "Arrhenius equation, first-order time",
+   "ty": "num",
+   "a": 69
+  },
+  "73": {
+   "s": "Chemistry",
+   "ch": "Organic Compounds Containing Nitrogen",
+   "tp": "Diazonium → Sandmeyer → Wurtz–Fittig product",
+   "ty": "num",
+   "a": 154
+  },
+  "74": {
+   "s": "Chemistry",
+   "ch": "Some Basic Concepts of Chemistry",
+   "tp": "Stoichiometry: CO₂ with Ca(OH)₂",
+   "ty": "num",
+   "a": 45
+  },
+  "75": {
+   "s": "Chemistry",
+   "ch": "Purification and Characterisation of Organic Compounds",
+   "tp": "Carius method, % of chlorine",
+   "ty": "num",
+   "a": 20
+  }
+ }
+}

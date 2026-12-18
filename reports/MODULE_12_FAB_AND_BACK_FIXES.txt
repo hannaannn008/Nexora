@@ -1,0 +1,31 @@
+MODULE 12 - Radial FAB navigation + Arena inline chapter questions + native Back fix (applied on top of stage4-m4)
+=================================================================================================================
+1) RADIAL FAB (js/fab.js, styles/fab.css; Settings > Navigation menu: Radial / Classic bar; default Radial)
+- Replaces the bottom bar with a 56 px liquid-glass orb at bottom-centre (hamburger -> X). Collapsed it uses ~86 px of bottom space instead of the full-width bar and
+  fades/shrinks while you scroll. The classic bar is still rendered (invisible) and is the single source of truth: every FAB destination CLICKS the real bar button,
+  so routing, labels, current-screen state and all themes are unchanged. Hidden during exams, the question viewer and search.
+- Inner arc (5): Back, Close view/Home, Search, Start next session (+), Forward. Outer arc (6): Home, Train, Vault, Arena, Stats, More (current screen ringed, aria-current).
+  NOTE: your reference had "3 recent tabs + count" on the outer arc; this app has 6 main destinations that must stay reachable, so they take that arc.
+- Gestures: tap toggles; press-drag-release scrubs (nearest node under the thumb gets scale 1.22, glow, tooltip pill, haptic tick via the app's hap()); release on empty space closes.
+- Polar geometry in layout(): x=r*cos(a), y=-r*sin(a), radii scale with screen width (R2 = min(150, w/2-40), R1 = 0.6*R2); spring cubic-bezier(.34,1.56,.64,1), staggered.
+- Glass: translucent fills, 1.5 px gradient specular border, inset highlights, ambient pulse; blur(20px) saturate(180%) only on the open fan (+ dim overlay) and NOT in lite/reduced-motion
+  mode; gooey SVG filter only during the 0.5 s morph. Only transform/opacity animate.
+- a11y: aria-expanded/haspopup/controls, role=menu/menuitem, aria-label on every node, Esc closes (focus returns), arrow keys move focus, click outside closes, tab order hidden when closed.
+2) ARENA > INTELLIGENCE chapter questions are now INSIDE the section (js/mock-arena.js)
+- "Questions" on a ranked chapter and the heatmap cells expand an inline panel (filter chips All / last wrong / last unattempted / never, the same question rows as the Question Vault
+  with View question / bookmark / note / collection / practise, Retest these, Open in Question Vault >, Close). No tab switch and no extra history entry, so Back no longer drops you out.
+3) BACK BUTTON / EDGE-SWIPE (js/back-guard.js + manual mode in js/nav-back.js; package.json adds @capacitor/app)
+- Installed app: the Capacitor backButton event is handled in JS and the app walks its OWN screen stack (same snapshots/layers as before) instead of the WebView history list.
+  Order: exam -> leave-exam dialog | open overlay closes | previous screen (tab/sub-section/scroll restored) | first screen: "Press Back again to exit", second press within 2.4 s exits.
+- Browser/dev: unchanged history-based behaviour.
+- YOU MUST REBUILD THE APK (npm install picks up @capacitor/app). Without the plugin the app silently stays on the old behaviour.
+
+VERIFIED (headless Chromium, real backup)
+- t49_fab.py 43/43; t50_back_inline.py 33/33 (inline list = exact chapter rows, no tab switch / history change, filters, heatmap, Back; mocked Capacitor App plugin: manual mode on,
+  Back walks More>Vault>Intelligence>Available>Home, toast then exit only on the 2nd press, overlays close first, viewer closes first, exam path never navigates/exits, FAB Back/Forward in manual mode).
+- Regression: t20 (67 subsections x3 widths), t22, t40, t42 (now exercises the classic bar), t43, t44, t45, t46, t47, t48 - no failures.
+NOT VERIFIED (be honest)
+- Real phone: I could not reproduce the exit-to-launcher on a device. The fix removes the dependence on WebView history, but only a rebuilt APK can confirm it (Android 13+ gesture, Capacitor 6.2.1).
+  In desktop Chromium the old history-based Back from the chapter list already returned correctly, so the reported "Back goes Home" was most likely the same WebView-history problem.
+- FAB feel (frame rate, haptics, blur cost) on a real low-end phone; the gooey morph is judged by screenshots only. Classic-bar tests t42 had to be pointed at the classic bar.
+NEXT: Stage 4 module 5 = A5 Brain Clock.

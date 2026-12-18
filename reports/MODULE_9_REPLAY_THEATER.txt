@@ -1,0 +1,71 @@
+MODULE 9 REPORT - Stage 4 module 2: B1 EXAM REPLAY THEATER
+=====================================================================================================
+Requested: continue from the master-file NEXT pointer (B1 Exam Replay Theater: scrubbable 180-minute timeline film, danger zone, shareable clip).
+Context: this chat first started rebuilding Part 2/3 on the older nexora-jee-v5-part6b.zip. The uploaded nexora-jee-stage4-m1.zip + master file
+already contain Parts 2/3, pause, Stage 3, Stage 3.5 and Stage 4 module 1, so that unfinished rebuild was DISCARDED (nothing from it is in this zip).
+This module is built on top of nexora-jee-stage4-m1.zip only.
+
+WHAT WAS BUILT
+ New subsection "L - Replay theater" inside 03 Time & Exam Behaviour (the picker, prev/next, search index and t20 pick it up automatically).
+ 1. THE FILM (all MEASURED from the recorded visit log, answer history and mark events, on the exam clock - paused time is excluded)
+    - Stage: exam clock left, open question (+ subject, visit number, time on it so far, its final result), running score, answered / marked / visited.
+    - Running score is CALCULATED with the paper's answer key and marking scheme (hindsight; labelled "with the answer key").
+    - Palette of every question at the cursor: answered ● / visited ○ / marked ◐ / answered+marked ▣ / not visited · ; open question has a thick outline.
+      Symbol + border style + word legend - never colour alone. Tap a number to jump to its next visit; a never-opened question explains instead of jumping.
+    - Timeline strip, one row per subject: solid = right, hatched = wrong, outlined = no answer, pause markers, danger-zone boxes, cursor line.
+      Tap the strip to seek. A real range slider (keyboard/screen-reader friendly, aria-valuetext "x elapsed, y left") does the same.
+    - Controls: back to start, previous / next question visit, Play/Pause, speed 30x/60x/120x/300x with "whole exam in m:ss".
+    - Caption track: the last 6 Decision-Replay events up to the cursor (opened, answered right/wrong, changed, cleared, marked, subject switch, pause).
+    - Playback updates text/classes in place (no full re-render per frame), stops when you leave the screen or the app goes to the background.
+ 2. DANGER ZONES (a fixed RULE, not a diagnosis - the app cannot see what you were thinking)
+    10-minute window of exam clock where >=70% of active time (and >=6 minutes) went to questions that finished with no marks (wrong or unanswered).
+    At most 3, never overlapping; touching windows are merged into one continuous stretch and recomputed. Each zone shows no-marks minutes and share,
+    answers committed (0 = none), score change over the zone, the questions that took the time (tap -> existing enlarged viewer), Play this zone
+    (stops exactly at the zone end), Go to its start, Make a clip. If no zone qualifies the screen says so (a good sign for time control).
+    Also: longest stretch without committing an answer, longest single stay on one question (both measured).
+ 3. SHAREABLE CLIP (one small offline HTML file, ~16 KB)
+    Choose whole exam / a zone / +/-5 min around the cursor / custom minutes. The file embeds the SAME player core the app runs (s4rCore.toString(), no
+    duplicated calculator) and plays on any phone or computer: clock, open question, running score, palette, timeline with danger-zone and pause markers,
+    play/pause, speed, scrub. It contains question numbers, subjects, times and outcomes only; chapter names only if you tick the box; no question text or
+    images, no typed answers, no answer key, no API keys, no settings. Saved through the existing saveBlob (share sheet in the APK, download in a browser).
+ 4. Honesty (master rules 5-8): measured / calculated badges; "insufficient data" instead of a film when there is no visit log or < 20 min recorded;
+    thresholds printed in "How was this calculated?" and "How the replay works"; read-only (stored attempts verified byte-identical after the test).
+ 5. Search (rule 16 respected - keywords only): one SYN category (replay, theater, scrub, film, danger, zone(s), clip) + index text for the new subsection.
+    Needed because the typo-fixer turned "zone" into "done" (it is not in the app vocabulary), so "danger zone" found nothing; no search logic changed.
+ Files: www/js/s4-replay.js (engine + clip), www/js/s4-replay-ui.js (screen), www/styles/s4-replay.css, index.html (3 tags), s3-engines.js (keyword data),
+        tests/t46_replay_theater.py. Nothing removed; Primary Equation Recall untouched.
+
+HOW VERIFIED (headless Chromium, your real bundled backup, file:// build)
+  t46 NEW 86/86 PASS: running score equals an independent recompute from the raw answer history at 9 times; ends at exactly 122 = recorded score;
+      starts at 0; visited never decreases; answered at end = attempted (48); clock left excludes pauses; zone no-marks/total minutes equal an independent
+      recompute from the raw visit segments; zone score change and answer counts recomputed; zones sorted/non-overlapping/<=3/meet thresholds; longest stay =
+      longest segment; insufficient-data paths (no log, <20 min); retest attempt ends at its recorded score; paused attempt keeps its pause marker and score;
+      screen content; 75 cells; slider seek (clock 1:20:00, score, one highlighted cell, counts, captions); strip tap; prev/next land on visit starts; play
+      advances >=300x and button flips to Pause; pause freezes; speed note; Play-zone stops exactly at the zone end; palette jump; symbols on every answered/
+      marked cell; zone cards; question button opens the viewer; clip (size, privacy checks: no key/settings/question text/answer key, chapters only when
+      ticked, file name pattern); clip opened in a second page: no errors, slider spans the range, 75 cells, drawn timeline, danger marker, plays, stops at the
+      range end with the same score the app computed, scrubs; real download from the UI + custom range + invalid-range refusal; leaving the screen stops the
+      timer; layout 320/390/768 (no overflow, controls and palette cells >= 44 px, stage numbers do not wrap); picker, prev/next across sections, Back; search
+      phrases (replay, danger zone, danger zones, film, scrub, replay clip); stored attempts untouched; no page/console errors.
+  Regression: t20 PASS (65 subsections x 320/390/768, 0 problems, 0 page errors); t45 39/39; t42 24/24; t43 39/39; t44 PASS; t34 24/24; t22 PASS;
+      t32/t33 BAD [] ERRS []; t35 clean; t40 identical to the original stage4-m1 zip except timings and +1 search item (the new subsection); t41 and t31 clean.
+  Visual: screenshots at 390 px; Replay screen also checked in all 5 themes (Quantum, Neural Arena, Pink, Sketch, Racer) - readable, no overflow.
+  Real paper (JEE Main 2025 23 Jan Shift 2): zone 1 = 1:35:00-1:55:00 (20 of 20 active min on questions that finished with no marks, 0 answers committed,
+      score change 0); zone 2 = 2:23:00-2:33:00; longest drought 31.5 min starting 1:34; longest stay Q21, 9.8 min.
+  Bugs found and fixed while testing: (a) the clock wrapped onto two lines at 390 px -> one line, smaller clamp; (b) timeline subject labels overlapped the
+      bars and the strip was too small -> label gutter, taller lanes; (c) palette cells were 40 px wide at 390/768 -> 44 px; (d) two adjacent zones
+      (95-105, 105-115) read as two events -> touching windows merged; (e) "danger zone" search returned nothing (typo-fixer) -> vocabulary keywords.
+
+NOT VERIFIED / LIMITS (be honest)
+  - Real Android phone / APK: touch feel, playback smoothness on a low-end WebView (the film repaints ~10x per second), the native share sheet for the clip,
+    opening the clip from WhatsApp / a file manager, a very old WebView. Pause-on-background (visibilitychange) is coded but not tested.
+  - Keyboard-only use of the palette/timeline was not tested (mouse + synthetic events only); the slider is a native range input.
+  - Only ONE full real paper exists, so zones "across several mocks" are untested; the thresholds (10 min, 70%, 6 min, max 3) are fixed display rules,
+    not statistically validated. A zone says where active time went to no-marks questions, never why.
+  - A "no answer" question that was opened is counted as no-marks time (it earned nothing); noans questions are excluded.
+  - Marked-for-review times come from the exam recorder's last 60 events per question; a question marked but without a recorded mark event is shown
+    as marked only at the end of the film.
+  - HTML/JSON report export does not yet include the replay or the zones. No GIF/video file is produced (the clip is an interactive HTML player).
+  - Pre-existing stale tests t10.py and t21_part1_untested.py still fail identically on the original zip (unchanged).
+
+NEXT: Stage 4 module 3 = B4 Mock DNA Fingerprint (radar per mock: speed, accuracy, risk, stamina, recovery; compare mocks; shareable), then B7 Mistake Autopsy.

@@ -1,0 +1,29 @@
+NEXORA JEE - STAGE 3 - MODULE 2 REPORT: MARKS LEAK REPORT
+Where: Analysis -> 01 Executive Summary -> "Marks leak" (full) and a compact card at the top of "Summary".
+Engine: S3.leak(N) in www/js/s3-engines.js. It reuses the existing opportunity engine (IC.opp.attempt).
+
+WHAT WAS BUILT
+- Level 1 (MEASURED): unattempted marks + marks forgone on wrong answers + negative penalty = max - score.
+  A stacked bar shows the three parts. The screen warns loudly if they ever fail to add up.
+- Level 2 (INFERRED, rule-based): each missed question is placed in exactly ONE leak: repeated mistakes, concept gaps,
+  formula/recall gaps, application errors, silly/execution errors, poor question selection, unsolved-but-solvable,
+  time pressure / not reached, negative marking. Each leak shows marks, share of the total, number of questions
+  (listed by Q number), evidence strength and a "Fix it" button.
+- Fix-it targets: concept -> Priorities, formula -> Recall plan, execution -> Checklist, negative -> Risk simulator,
+  selection/unsolved -> Optimizer, time -> Time allocation, repeats -> Recurrence, application -> Recall vs application.
+- Wording states that causes are rule-based and can be confirmed in 04-A Classification.
+
+VERIFIED ON YOUR REAL PAPER (JEE Main 2025 - 23 Jan Shift 2, 122/300)
+- You lost 178 marks = 108 never scored + 56 forgone on wrong + 14 negative. 108+56+14 = 178 (reconciles exactly).
+- Leaks (inferred): poor selection 108 (27 q), application 32 (8 q), time 16 (4 q), negative marking 14 (14 q), execution 8 (2 q).
+  Leak total = 178, each question counted once.
+
+KNOWN LIMITS
+- Causes such as "application" are the app's rules, not certainty; "poor selection" is large partly because the engine
+  treats opened-but-skipped questions in weak chapters that way. Confirm causes in 04-A to sharpen it.
+- Concept vs formula cannot be told apart from marks alone; it needs your confirmation or Stage 5 formula links.
+
+WHAT TO DO NEXT
+1. Open the report, tap Fix it on your top leak, and check the destination screen makes sense to you.
+2. Confirm the cause of 5-10 wrong questions in 04-A so the leak split uses YOUR classification.
+3. Stage 5 will connect leaks to formulas ("Marks value of every formula").

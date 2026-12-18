@@ -1,0 +1,26 @@
+FIX — Question Bank "Import N new" button + data clean-up (after Stage 4 / Module 14)
+
+1. BUG: the Question Bank import button (Validate & preview -> "Import N new") did nothing.
+   Cause: two global functions were both named impCommit():
+     - js/question-editor.js  (recall questions / flashcards import)
+     - js/mock-import.js      (mock paper import, loaded later)
+   The later one silently replaced the first, so the button ran the mock-paper
+   version, which returns immediately when no paper is being imported.
+   Fix: question-editor.js version renamed to qImpCommit() (definition + its button).
+        Mock-paper import is unchanged (still impCommit()).
+        tests/t5.py updated to call qImpCommit().
+   Checked: preview -> 2 valid questions; old button added 0, new button added 2
+            (flagged unverified, nothing overwritten). No other import-related
+            name collisions remain.
+
+2. DATA CLEAN: www/data/seed_backup.json (bundled seed)
+   Removed: 1296 imported recall questions (uq), 111 flashcards (cards),
+            their review state (cmem) and review log (cl).
+   Kept untouched: attempts, sessions, per-question memory/SR state, mistake vault,
+            in-app mock attempts + mock library + the 2 bundled mock papers and
+            all their images, mock analysis / shift data, blitz history, settings.
+   counts updated (questions 0, cards 0). flashcard "seeded" flag kept so the
+   starter deck is not re-added from the seed.
+   Not touched (part of the app code, not imported data): 13 built-in demo
+   questions (data/questions.js), organic generator, built-in 111-card starter deck
+   (data/cards.js; only re-added if you use Erase all data).

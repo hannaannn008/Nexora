@@ -1,0 +1,50 @@
+NEXORA JEE - STAGE 3 - MODULE 1 REPORT: UNIVERSAL COMMAND SEARCH
+Files: www/js/s3-engines.js (language, index, ranking), www/js/s3-ui.js (panel, actions), www/styles/s3.css
+Status: BUILT and tested (tests/t40_stage3.py) on your real bundled backup.
+
+WHAT WAS BUILT
+- Magnifier button at the top right of every screen (hidden during a live exam so it cannot distract you).
+  Ctrl+K also opens it. Slide-down panel (200 ms, transform only), input auto-focused, closes with Escape,
+  tapping outside, the X, the phone Back gesture, or after you choose a result. Reduced-motion respected.
+- Inside the After-Exam Analysis there is also a "Search this paper" button in the section header.
+  Results from the open paper rank first (you can switch to "search everything").
+- Understanding (rule-based, offline): synonyms (wrong=incorrect=mistake, chem=chemistry, skipped=unattempted,
+  slow/long, time/minutes...), typo tolerance (edit distance 1-2 against a vocabulary built from YOUR chapters/topics
+  plus app keywords), intent split into status / subject / metric / target type / free words.
+  "Understood as" chips are shown so you can see how your words were read.
+- Searched: questions of every attempt, chapters, analysis sections (incl. the 4 new ones), mocks, mistake vault,
+  notes, flashcards, recall bank, mission tasks and recommendations.
+- Ranking: text match + intent match + open-paper context + recency + how often you missed it + chapter weakness.
+  Time-intent queries sort strictly by time spent. "wrong" queries put the chapter with most wrong answers first.
+- Results are actions: Question -> Open (lands on the question in the explorer, highlighted), Retry (creates a
+  derived retest, originals untouched), Star, +Revise. Chapter -> Drill-down / Practise. Analysis section -> jump.
+  Mock -> open analysis. Vault / note / flashcard / recall -> open. Voice search button appears only if the browser supports it.
+- Inline previews: time bar on question rows, accuracy bar + priority on chapter rows, fail/repeat counts on mistakes.
+- Command palette: verbs such as "start recall", "start mock", "retest wrong", "open last report", "open mission".
+- Empty state: suggestion chips, recent searches (stored locally), quick actions. Never a blank screen.
+- New small screen: Revision list (Intelligence Lab -> Revision list) holding starred / +Revise questions,
+  with one-tap "Retest these".
+
+ACCEPTANCE TESTS (real data, 89-question paper + 1750 indexed items)
+- "wrong questions": 15 results, all wrong, wrongest chapter first ........ PASS
+- "chem time": 32 Chemistry questions, sorted by time, time bars ......... PASS
+- "Staistics" (typo) finds Statistics; "thermodynmics" is corrected ....... PASS
+- "skipped physics": only unattempted Physics questions ................... PASS
+- "see questions" with a paper open: that paper's questions come first .... PASS
+- Tap a question result -> explorer opens on that question, highlighted ... PASS
+- Speed: 17 ms for a real query; 0-1 ms with 3,200 items (limit was 250 ms) PASS
+- 320 / 390 / 768 px: no sideways overflow ................................ PASS
+- Existing tests t20 (63 analysis subsections), t22, t32, t33 still pass.
+
+KNOWN LIMITS (honest)
+- "hess" returns nothing: your bank/cards contain no Hess's-law item today (only the syllabus names it).
+  Search finds what exists; add the formula card and it will appear.
+- Not tested on a real Android phone/APK; voice search needs a browser/WebView with the Web Speech API.
+- Only tested visually in the Nexora Quantum theme; the other 4 themes use the same CSS variables but are unchecked.
+- The old Intelligence Lab search (p6s) is kept untouched as a fallback.
+
+WHAT TO DO NEXT
+1. Install the APK build and try these on your phone: "wrong chem time", "skipped maths", a typo, "open last report".
+2. Tell me any query that returned something you did not expect - I will add that synonym/rule.
+3. Check the magnifier position on your phone: it floats top-right. If it covers anything, say where.
+4. Later (Stage 6) the button becomes part of the floating quick-action menu.

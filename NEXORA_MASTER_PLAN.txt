@@ -1,0 +1,493 @@
+================================================================================
+NEXORA JEE (JEE MEMORY ENGINE)  -  SINGLE MASTER FILE
+Everything in one place: rules, what is DONE, what is NOT DONE, every feature
+ever requested, roadmap, how to test, how to continue.
+================================================================================
+HOW TO USE THIS FILE
+- Upload ONLY this file + the latest project zip in a new chat. Nothing else is
+  needed (the old spec, status files and idea lists are fully merged in here).
+- Say: "Read the master file and continue with the next module."
+- After EVERY module Claude must: (1) write a module report .txt (what was
+  built, how verified, what is NOT verified, what to do next), (2) update THIS
+  master file (tick items, move the NEXT pointer), (3) deliver the project ZIP.
+- Last updated: after Stage 4 module 5 (report MODULE_13; A5 Brain Clock DONE; module 4 + FAB/back fixes in MODULE_12; B7 Mistake Autopsy DONE; B4, B1, B2, L1 done earlier; Nexora Aether theme added). Then module 14 = Command Centre home (D1-D3, t52 50/50). Next = D4 (FAB visual upgrade, transitions, question screen, dialogs) or A6 Panic Drill / A3 merge (section 9).
+
+================================================================================
+SECTION 1 - PROJECT IDENTITY
+================================================================================
+- App name: Nexora - JEE Memory Engine (formerly "JEE Memory Recall" / "Neural
+  Arena"). Android label "Nexora JEE". appId com.jeememory.recall (UNCHANGED so
+  a new APK installs over the old one and keeps all data).
+- Tech: plain HTML/CSS/JS in /www (no framework), IndexedDB database "jmr",
+  Capacitor 6 for Android (plugins: haptics, filesystem, share,
+  local-notifications). APK is built with colab_build_apk.ipynb / build_apk.sh.
+- Local-first and OFFLINE. AI is optional and never required.
+- Themes: Nexora Aether (default for fresh installs, liquid-glass + Nexi companion), Nexora Quantum, Neural Arena, Pink, Racer, Sketch.
+- Tests: Python + headless Chromium in /tests (t1..t46). Reports in /reports.
+
+================================================================================
+SECTION 2 - NON-NEGOTIABLE RULES (from the original master specification)
+================================================================================
+PRESERVATION
+ 1. Never remove/disable/replace/reduce any working feature, screen, mode,
+    setting, import/export, theme, question type or data field.
+ 2. Primary Equation Recall (morning/afternoon/night sessions, question bank,
+    rotation, scoring, history, spaced repetition, scheduling) must NOT be
+    redesigned or broken. Only optional, backward-compatible additions.
+ 3. Preserve all mock papers, imported papers, question images, answers,
+    attempts, retests, mistakes, flashcards, formula sheets, revision history,
+    settings, API settings, user data. Never clear/overwrite/migrate
+    destructively. Migrations versioned + reversible, backup first.
+ 4. Do not change scoring of existing papers unless the paper's marking scheme
+    says so.
+HONESTY
+ 5. Never invent data, difficulty, tags, percentile mappings, AIR predictions
+    or exam statistics. Label every output: measured / calculated / inferred
+    (rule-based) / estimated / user-confirmed.
+ 6. Small samples -> say "insufficient data". Timing heuristics are never proof
+    of guessing/carelessness - say "probable".
+ 7. Marks percentage is NOT NTA percentile. Percentile only from shift-specific
+    evidence; otherwise "unavailable". No AIR.
+ 8. Do not claim a test passed if it was not run. Mark NOT TESTED honestly.
+ENGINEERING
+ 9. One central local engine (IC core + engines); no duplicate calculators in UI.
+10. AI optional and minimal; core works offline.
+11. API keys never in source/backups/exports.
+12. Android WebView compatible; handle back, rotation, background, reload.
+13. Run the real app in a browser, test every new control, fix, retest.
+14. Mobile first: no sideways overflow at 320/390/768 px.
+UI / LAYOUT (standing rules added by the user in Stage 4)
+15. The After-Exam Analysis screen must stay BREATHABLE (no cramped rows, no sideways-scrolling tab strips that cut labels),
+    HIERARCHICAL (level 1 section -> level 2 subsection -> grouped cards with headings) and EASY TO REACH (every section and
+    subsection reachable in <=2 taps, always visible "where am I"). Any new screen must follow this pattern (section
+    grid, sticky context bar, grouped headings, generous spacing) - see Section 12.
+16. The intelligent Universal Command Search (S3: s3-engines.js, s3-ui.js, floating button, panel, command palette, voice,
+    "Search this paper") must NEVER change behaviour because of layout or other work. Only allowed: adding new index
+    keywords for a NEW feature. The "Search this paper" button must keep calling S3.open({ctx:MTA}) and keep class s3-ah.
+
+================================================================================
+SECTION 3 - CODE MAP (so a new chat can find things fast)
+================================================================================
+www/index.html            script/style load order (new files are added at the end)
+www/js/storage.js         IndexedDB, schema v3, pre-upgrade snapshot
+www/js/navigation.js      go(v) router, R() renderer, bottom nav, hubs (VIEWS map)
+www/js/recall-engine.js, spaced-repetition.js, analytics.js   PRIMARY RECALL (protect)
+www/js/flashcards.js, blitz.js, organic-arena.js, inorganic-lab.js, mistake-vault.js,
+  study-planner.js, formula-sheets.js, question-editor.js, intelligence.js
+www/js/mock-engine.js, mock-exam.js (exam clock, pause), mock-arena.js (exam UI,
+  xGuard/popstate for exam), mock-analysis.js (legacy analysis, mtaQues = question
+  explorer), mock-analyzer.js, mock-import.js, exam-ai.js
+www/js/ic-core/ic-error/ic-perf/ic-time.js   intelligence core (normalised attempts N)
+www/js/analysis-ui.js, analysis-ui2.js        7-section After-Exam Analysis
+www/js/p2-*.js   opportunity loss + priority;   p3-*.js strategy lab + mission
+www/js/p6-*.js, p6b-*.js  Intelligence Lab, graph, readiness, twin, generator,
+                          shift percentile, detectors, notes, milestones
+www/js/nav-back.js        Back/edge-swipe navigation (wraps R(); layers; exit toast)
+www/js/qp-ui.js, www/styles/qp.css   question panel + enlarged viewer (view 'qpanel', layer viewer)
+www/js/s3-engines.js, s3-ui.js, www/styles/s3.css   Stage 3 (search, leak, black box,
+                          parallel universe, time machine)
+www/js/s4-engines.js      Stage 4: S4.autoconf(N) (B2 Auto-Confidence), S4.all(N), S4.line(aid,n), S4.openQ(n)
+www/js/s4-ui.js           Stage 4 screens (adds subsection "K - Auto-confidence" to 03 Time; wraps anTime)
+www/js/s4-replay.js       Stage 4 m2 (B1) engine: s4rCore (pure player core; its source is embedded in exported clips), S4R.data(N),
+                          S4R.analyze(N) (danger zones, longest drought, longest stay), S4R.events(N), S4R.clip(N,from,to,opt) -> standalone HTML
+www/js/s4-replay-ui.js    Stage 4 m2 (B1) screen: subsection "L - Replay theater" in 03 Time (adds itself to AN_SECS; wraps anTime); global S4T (player state)
+www/styles/s4-replay.css  styles for the Replay Theater (theme variables only; no animated layers)
+www/js/s4-clock.js       Stage 4 m5 (A5) engine: S4B.curve/extremes/split/subjects/run (exam-minute windows, drop check with 90% range, subject fragility)
+www/js/s4-clock-ui.js    Stage 4 m5 screen: subsection "M - Brain clock" in 03 Time (wraps anTime); global S4BU
+www/styles/s4-clock.css
+www/js/fab.js, www/styles/fab.css  Radial FAB navigation (reads/clicks the hidden classic bar #nv; Settings S.set.nav = "fab" | "bar")
+www/js/back-guard.js     Capacitor backButton handler + NB manual mode (nav-back.js: NB.goBack/goFwd/exitStep); needs @capacitor/app in package.json -> rebuild APK
+www/js/s4-autopsy.js      Stage 4 m4 (B7) engine: S4A.list/one (facts, cause via IC.err.effective, recall link by subject+chapter, similar-trap + same-question history)
+www/js/s4-autopsy-ui.js   Stage 4 m4 screen: subsection "J - Mistake autopsy" in 04 Mistake (wraps anMist) + Autopsy line/button in the enlarged viewer (wraps S4.line); global S4AU
+www/styles/s4-autopsy.css
+www/js/s4-dna.js          Stage 4 m3 (B4) engine: S4D.fp(N) five calculated 0-100 traits (speed, accuracy, risk, stamina, recovery) with minimum samples, S4D.peers/diff/svg/card
+www/js/s4-dna-ui.js       Stage 4 m3 screen: subsection "K - Mock DNA" in 06 Historical (wraps anHist); global S4DU (compare pick, share)
+www/styles/s4-dna.css, www/styles/aether.css (Nexora Aether theme; engine hooks in js/theme-engine.js: nexiSVG, homeAether, aeStream)
+www/js/an-layout.js, www/styles/an-layout.css   Layout v2 of the analysis (header, section grid, sticky context bar with
+                          subsection picker + prev/next, regrouped Summary). Loaded AFTER qp-ui.js, BEFORE nav-back.js.
+                          It replaces anHeader/anNav (same AN state, same classes an-b/an-s/an-t/s3-ah/qp-entry).
+www/data/seed_backup.json  bundled real backup (button "Load bundled backup")
+tests/                    t1..t46 headless tests;  reports/  all module reports
+
+================================================================================
+SECTION 4 - WHAT IS DONE (all built AND browser-tested unless noted)
+================================================================================
+STAGE 0 / earlier (v4): rename + Nexora Quantum theme; smoothness fixes; backup
+  restore fix; scroll hardening; schema v3 + pre-upgrade snapshot; intelligence
+  core (ic-*.js); backup bundled.
+STAGE 1: tolerant JSON import (json-repair.js): bad control characters, code
+  fences, curly quotes, trailing commas, BOM; shows line/column on real errors.
+STAGE 1B (Part 2): opportunity loss (each missed question counted once;
+  theoretical / plausibly recoverable / validated), priority ranking P1-P4,
+  chapter drill-down, mark recovery, recurrence tracking.
+STAGE 1C (Part 3): Strategy Lab B-I (subject order, three-pass, question
+  selection optimiser, time allocation, negative-marking risk, review time,
+  comparison, effectiveness), strategy memory, Next Exam Mission (tasks,
+  schedule, adaptive replan, lifecycle, checklist, last mission, next strategy).
+STAGE 2 (Part 4): Exam-mode PAUSE audited (24/24): warning dialog, Continue
+  Exam / Pause Anyway, clock frozen, state saved, repeated-pause warning,
+  strict mode, practice-mode pause kept, interrupted label, pauses in Decision
+  Replay, "exclude interrupted" filter. Bug fixed (resume after reload).
+  06-J Recommendation effectiveness; 06-G Retention decay + personalised
+  revision windows.
+PART 1: 7-section After-Exam Analysis (01 Summary, 02 Performance, 03 Time &
+  Behaviour incl. Decision Replay, 04 Mistake Intelligence, 05 Strategy Lab,
+  06 Historical, 07 Next Exam Mission); evidence labels, sample sizes, "How was
+  this calculated?", HTML+JSON report export without API keys. Old tabs kept.
+PART 5: Shift Difficulty & Marks-to-Percentile research: "Copy Shift Analysis
+  Prompt" (exact prompt), shift profile per paper, manual/AI-paste review gate,
+  interpolation within that shift's curve only, official/unofficial labels.
+PART 6: Intelligence Lab: knowledge dependency graph, Exam Readiness
+  (geometric mean), Digital Twin, Adaptive Mock Generator (from existing
+  questions only), global search + quick actions, "What should I study now?",
+  home dashboard card, hidden-weakness/familiarity/fatigue/anomaly detectors,
+  study allocator + session tracker + study ROI, Question DNA, personal notes,
+  progress milestones, pre-submission checklist.
+STAGE 3 (modules 1-5, reports in /reports):
+  1 Universal Command Search (typo tolerant, intent chips, command palette,
+    voice search where supported, back-gesture closes panel)
+  2 Marks Leak Report (178 = 108 + 56 + 14 on the real paper)
+  3 Black Box Crash Report (cause chain; honest "no chain" when none)
+  4 Parallel Universe Score (1,000 seeded replays; needs >=2 full papers)
+  5 Time Machine Score (cap rule, re-invest, range)
+
+STAGE 4 (reports MODULE_8_AUTOCONF_LAYOUT.txt):
+  8 B2 Auto-Confidence from behaviour (s4-engines.js, s4-ui.js): no clicks; tiers Probably sure / Unclear / Hesitant /
+    Probable guess from active time vs subject median, answer changes, mark/clear, revisits. Overconfidence check (sure but
+    wrong), lucky-guess check (guess but right), "does behaviour predict being right", by subject, across mocks of the
+    SAME exam condition, per-question line inside the enlarged viewer, found by search. All INFERRED, small n -> insufficient.
+    Real paper: 48 answered -> 23 sure / 12 unclear / 10 hesitant / 3 guess; 7 sure-but-wrong. t45 39/39.
+  L1 Analysis Layout v2 (an-layout.js/css): wrapping 7-tile section grid, sticky context bar (crumb + picker + prev/next
+    across the whole report), 3-button action row, one-line status, Summary regrouped under 3 headings (all cards kept),
+    more spacing. Search untouched (t40 identical to baseline except +1 index item). t20 64 subsections x3 widths PASS.
+
+STAGE 4 module 2 (report MODULE_9_REPLAY_THEATER.txt):
+  9 B1 Exam Replay Theater (s4-replay.js, s4-replay-ui.js, s4-replay.css): subsection "L - Replay theater" in 03 Time. A scrubbable film of the
+    whole exam on the exam clock (pauses excluded): clock left, open question, running score (calculated with the answer key), 75-cell palette
+    (answered / visited / marked / not visited, symbol + border, never colour alone), timeline strip per subject (solid = right, hatched = wrong,
+    outlined = no answer, pause markers), caption track from the Decision-Replay events, play/pause, speed 30-300x, prev/next visit, tap the
+    timeline or any question number to jump. DANGER ZONES = rule: a 10-minute stretch where >=70% (and >=6 min) of active time went to questions
+    that finished with no marks; max 3, never overlapping, touching windows merged; plus longest drought and longest single stay.
+    SHAREABLE CLIP: one small offline HTML file (same player code embedded) for the whole exam, a zone, +/-5 min around the cursor or a custom range;
+    contains question numbers, subjects, times, outcomes only (chapter names optional); no question text/images/answers/keys/settings.
+    Search: SYN category + index keywords (data only; "danger zone", "replay", "film", "scrub", "clip"). t46 86/86.
+    Real paper (JEE Main 2025 23 Jan Shift 2): replay ends at exactly 122/300; zones 1:35-1:55 (20 of 20 active min on no-marks questions, no answer
+    committed, score change 0) and 2:23-2:33; longest drought 31.5 min from 1:34; longest stay Q21 9.8 min.
+
+STAGE 4 module 3 (report MODULE_10_MOCK_DNA.txt):
+  10 B4 Mock DNA Fingerprint (s4-dna.js, s4-dna-ui.js, s4-dna.css): subsection "K - Mock DNA" in 06 Historical. Five CALCULATED 0-100 traits per mock with printed formulas and
+    minimum samples; insufficient data = not drawn; compare with another mock of the SAME condition (overlay radar, delta table, over-time table); shareable offline HTML card
+    (counts only). t47 45/45. Real paper: accuracy 70.8, risk 64, speed 100 (capped), stamina 56.6, recovery 53.8. Index keywords added (AL entry "dna").
+  THEME Nexora Aether (styles/aether.css + theme-engine.js): Nexi companion (mood from study habit), streaming coach bubble, glass cards (accessible fills, no blur), micro-animations.
+
+STAGE 4 module 4 (report MODULE_11_MISTAKE_AUTOPSY.txt):
+  11 B7 Mistake Autopsy (s4-autopsy.js, s4-autopsy-ui.js, s4-autopsy.css): "J - Mistake autopsy" in 04 + Autopsy line/button in the enlarged viewer. Measured facts; cause = existing classifier
+    (probable/confirmed, rule named); recall link by same subject+chapter (association, not proof); similar-trap warning with min-history rule; same question in other attempts. t48 30/30.
+    Real paper: 14 wrong (+27 unattempted); 12 of 14 link to recall items; every trap level "none" (only 1 full paper + 1 retest).
+
+STAGE 4 module 5 (report MODULE_13_BRAIN_CLOCK.txt):
+  13 A5 Brain Clock (s4-clock.js, s4-clock-ui.js, s4-clock.css): "M - Brain clock" in 03 Time. Exam-minute windows, best/worst, drop check with 90% range (exploratory), subject order rule;
+    one paper = hint banner; difficulty caveat. t51 24/24. Also: radial menu hardened (bar hidden only after the orb exists; "inset" removed; Settings shows a build marker). t46 updated for the new last Time subsection.
+
+MODULE 12 (report MODULE_12_FAB_AND_BACK_FIXES.txt): radial FAB menu replaces the bottom bar (setting to go back to the classic bar); Arena Intelligence chapter questions open inline
+  (ipToggle/ipChQs/qvRow in mock-arena.js); Android Back/edge-swipe handled natively via @capacitor/app (back-guard.js) with an own screen stack. t49 43/43, t50 33/33.
+  Unverified: real-phone Back behaviour (rebuild APK), FAB performance on low-end phones.
+
+STAGE 3.5 (modules 6-7, reports MODULE_6/7):
+  6 Back button / edge-swipe navigation (nav-back.js): history-API based; Back = previous screen incl. analysis
+    sections; overlays closed first; "press Back again to exit" on Home; exam guard untouched. t42 24/24, t44 PASS.
+  7 Question panel + enlarged viewer with Next/Previous (qp-ui.js, qp.css): all questions with Correct / Wrong /
+    Not attempted / Marked, subject + status filters, grid/list, swipe/keys/jump strip/zoom, Back closes viewer
+    first. t43 39/39 PASS. Button "Question panel" is in every analysis header.
+
+================================================================================
+SECTION 5 - KNOWN NOT-VERIFIED (be honest in every report)
+================================================================================
+- Real Android phone / APK: install, hardware Back + edge swipe + "press again to exit" (N2), pinch zoom in the
+  question viewer (N1), share sheet, notifications,
+  haptics, clipboard copy, Web Speech voice, screen lock, rotation.
+- Themes other than Nexora Quantum: only the Replay theater screen was checked visually in all 5 themes at 390 px (headless); the rest of the app in the other themes is not (t21 theme loop is stale, see Section 10).
+- Layout v2, Auto-Confidence and the Replay theater on a REAL phone (touch targets, sticky bar with the Android keyboard/rotation, playback smoothness on a low-end device: the film repaints ~10x/second by updating text/classes of ~75 palette cells).
+- Replay clip: Share sheet inside the APK (saveBlob native path), opening the HTML clip in the phone's browser/WhatsApp preview; clip on a phone with a very old WebView. Replay pauses itself when the app goes to the background (visibilitychange) - coded, NOT tested.
+- Replay danger-zone thresholds (10 min window, >=70% share, >=6 min, max 3) are fixed display rules, not statistically validated; only 1 full real paper exists, so danger zones across several mocks are untested. The report export (HTML/JSON) does not yet include the replay or zones.
+- Mistake Autopsy trap warnings on REAL multi-paper data (all "none" on the current backup); recall link needs identical chapter names (2 of 14 misses have none); recall shown as today's state; phrase "cause of death" not found by search.
+- Mock DNA on REAL multi-paper data (compare/series tested only with a clone of the one full paper); thresholds are fixed display rules; fingerprint not yet in the report export; Aether theme only checked on Home/Arena/Settings/More; Aether on a real low-end phone.
+- Auto-Confidence on papers with 5+ mocks (only 1 full paper + 1 retest in the backup, so "Across your mocks" is untested on real data);
+  its thresholds (1.0x / 1.5x median, 3 revisits, +/-10 pt band) are fixed display rules, not statistically validated.
+- Black Box chain, Parallel Universe, Time Machine estimate on REAL multi-paper
+  data (backup has 1 full paper + 1 retest).
+- Profiles with 5+ mocks for Part 6 modules; adaptive scheduling over real days.
+- Pause when the OS kills the app mid-pause.
+
+================================================================================
+SECTION 6 - NEW REQUESTS ADDED BY YOU ("Stage 3.5")  -  BOTH DONE (N1, N2); keep spec below for reference
+================================================================================
+[N1] DONE - POST-EXAM QUESTION PANEL (one screen with every question)
+  - After an exam (and from any paper's analysis) show ALL questions in ONE
+    panel with status: Correct / Wrong / Not attempted (also Marked and
+    Answered-and-marked if the paper has them). Colour AND symbol/label (never
+    colour alone). Count chips per status, subject tabs, filter, grid + list.
+  - Tap a question -> it opens ENLARGED (full-screen viewer) with question
+    image/text, options, your answer, correct answer, solution, time, status.
+  - Inside the enlarged viewer: NEXT / PREVIOUS buttons (and swipe left/right,
+    keyboard arrows) to move to the next question WITHOUT closing and
+    reopening. Respects the current filter (e.g. "only wrong" -> next wrong).
+    Jump-to-question strip, pinch/tap zoom for the image, position "Q12 of 90".
+  - Android Back closes the viewer first (back to panel), then the panel.
+  - Must not remove the existing Question explorer (02 Performance > Question
+    explorer); the new panel is added and linked from the result screen,
+    Summary and Question explorer.
+[N2] DONE - BACK BUTTON / EDGE-SWIPE NAVIGATION (device test pending)
+  - Android Back button and the left/right edge swipe gesture must go to the
+    PREVIOUS SCREEN inside the app instead of closing the app. Only on the
+    Home screen (empty history) does Back exit (optionally "press again to
+    exit" toast). Works for: bottom-nav screens, hubs, analysis sections and
+    subsections, modals/viewers/panels (close top layer first), settings,
+    vault, cards, etc. Exam mode keeps its existing guard (leave-exam dialog).
+  - Implementation plan: history.pushState on every go()/section change,
+    popstate -> restore previous screen state (view V, analysis section/sub,
+    open paper). Capacitor's default Android back already calls
+    webView.goBack(), so history entries are what make it work; no plugin
+    needed (optionally add @capacitor/app later for "press again to exit").
+
+================================================================================
+SECTION 7 - FEATURE BACKLOG FROM YOUR IDEA LISTS (every item, nothing dropped)
+================================================================================
+Status key: [x] done  [~] partly  [ ] not started
+LIST A (first old chat)
+ [x] A1 Parallel Universe Score (Stage 3 m4)
+ [x] A2 Black Box Crash Report (Stage 3 m3)
+ [ ] A3 Marks Value of Every Formula: cost in marks per formula across mocks;
+         daily recall ranked by marks at stake; "Today's recall earned ~+6
+         expected marks". (Stage 5; needs formula<->question links.)
+ [ ] A4 Memory Forecast (weather-app style: "tomorrow 7 PM 14 formulas fall
+         below 60%"); 3 sessions auto-composed (morning fading, afternoon
+         mixed, night pre-sleep). Must NOT alter the primary recall workflow.
+ [x] A5 DONE (Stage 4 m5) Brain Clock: best/worst windows in the 3 hours ("accuracy drops X points
+         after minute M" with a 90% range), personal subject order from your energy curve.
+ [ ] A6 Panic Drill: recreate your worst 10 minutes (e.g. froze at Q41) with a
+         similar question and 20 min left.
+ [ ] A7 Rival Twin: AI/statistical twin plays the same paper with ideal
+         decisions; compare moves ("twin skipped Q12, +4 marks").
+ [ ] A8 Voice Recall Mode: speak formulas aloud, app checks the answer
+         (needs Web Speech in WebView; test on device).
+ [ ] A9 Monthly Wrapped: Spotify-style monthly story (comeback, most-saved
+         formula, strongest chapter, Mock DNA evolution), shareable image.
+ [ ] A10 Nemesis Mock: paper built from the question types that beat you,
+         slightly above your level.
+LIST B (second old chat)
+ [x] B1 DONE (Stage 4 m2) Exam Replay Theater: scrubbable 180-minute timeline film, danger zone,
+         shareable clip (offline HTML). (Stage 4)
+ [x] B2 DONE (Stage 4 m8) Auto-Confidence from Behaviour (fast+unchanged = sure; long+change =
+         guess; overconfidence & lucky-guess insight, no clicks). (Stage 4)
+ [x] B3 Time Machine Score (Stage 3 m5)
+ [x] B4 DONE (Stage 4 m3) Mock DNA Fingerprint: radar per mock (speed, accuracy, risk, stamina,
+         recovery), compare mocks (same condition only), shareable offline card. (Stage 4)
+ [ ] B5 AI War Room home screen: readiness ring, days to JEE, today's mission,
+         threat radar, one-line briefing. (Stage 6)  [home card exists: ~]
+ [ ] B6 Formula Memory Galaxy: each formula a star (blue strong, red flicker
+         fading), recall sessions rescue stars. (Stage 5)
+ [x] B7 DONE (Stage 4 m4) Mistake Autopsy: tap a wrong question -> cause of death (existing classifier), forgotten
+         formula (recall link by chapter), similar-trap warning. (Stage 4)
+ [ ] B8 Rank Ladder with Ghost: race your best past mock's score line in Exam
+         Mode with lead/lag indicator. (Stage 4)
+ [~] B9 Smart Search with result previews: DONE in Stage 3 m1 (time bars,
+         accuracy bars, mistake counts inline).
+ [ ] B10 Streak Fire + Levels: daily recall flame streak, XP, levels unlock
+         themes (keep non-misleading per spec).
+LOOK AND FEEL (Stage 6): glass-morphism cards with soft glow + one neon accent;
+  animated number counters + ring charts; haptic taps + slide transitions; dark
+  "cockpit" style with fewer bigger elements. (Respect existing "no blur on
+  low-end" performance rule: use only if no frame drops.)
+
+================================================================================
+SECTION 8 - ORIGINAL SPEC ITEMS STILL OPEN (from the 23-section master spec)
+================================================================================
+ [ ] Revision calendar (recall + chapter revision + retests + mock prep)
+ [ ] Error cluster map (visual)
+ [ ] Concept transfer analysis beyond recall-vs-unseen
+ [ ] Custom test builder upgrade (filters, templates, balanced subjects)
+ [ ] Question Vault improvements (search, filters, tags, notes, source, links)
+ [ ] Exam Day Mode (focused interface, safe submit confirm, pause status)
+ [ ] Accessibility pass (font sizes, contrast, keyboard nav, reduced
+     animation option audit, consistent icons)
+ [ ] Report quality validator audit (subject totals = overall, no mixed
+     percent/percentile, double-count checks) - verify it is shown on failure
+ [ ] Settings toggles: Exam Simulation Pause, Strict Uninterrupted mode,
+     "include interrupted in trends" - confirm they exist in Settings
+ [ ] Interrupted label in history lists (not only report header)
+ [ ] Recall formula-level confidence, equation->question linking (optional)
+ [ ] Data portability audit: export selected reports/mock data, undo
+ [ ] Question familiarity / over-practice detectors on multi-paper data
+ [ ] FINAL AUDIT (spec section 23): master checklist of EVERY screen, nav item,
+     tab, button, dropdown, input, toggle, filter, modal, import/export,
+     exam control, settings option with PASS/FAIL/NOT TESTED.
+ [ ] Real-device test pass + APK build instructions.
+
+===========================================================================================================================================================
+MODULE 14 - CHAPTER ANALYSIS / CHAPTER INTELLIGENCE (DONE) + FIX PASS (merged into the A5 Brain Clock project)
+================================================================================
+Where: JEE Exam Arena > tab "Chapters" (after Completed). Files: www/js/s5-chapters.js (engine CI), www/js/s5-chapters-ui.js (screen, window.ciView),
+  www/styles/s5-chapters.css; edits: mock-arena.js (tab + route), qp-ui.js (QPm), nav-back.js (chapter state in snapshots).
+Data rules: only full timed mocks (IC.cond kind "full"); practice/retests/paused excluded (checkbox for paused); numbers from IC.all(); 56 syllabus chapters incl. never-met;
+  explicit aliases; unmatched -> "Unclassified". Views: Chapters (subject cards, highlights, 42 sorts + filters, remembered), Zero marks radar, Frequency, Mark loss, Fix first, Perfect.
+  Deep dive: Overview, Mock history, Questions, Mistakes, Trend, What to do. Status/priority thresholds are fixed rules shown in the app (not validated statistics).
+FIX PASS: (1) chapter questions now open in the viewer OVER the chapter screen (QPm(items,i) in qp-ui.js: Next/Previous across the chapter's questions from several mocks,
+  MTA restored on close) - no jump to the mock panel. (2) nav-back.js snapshots now include the Chapters view + open chapter, so Back/edge-swipe goes viewer -> chapter -> list -> previous screen
+  and only exits through the existing "Press Back again" guard (back-guard.js). Checked in a browser in history mode and native (manual) mode; NOT on a real phone.
+Gaps: sort #18 merged into #16; custom date range only inside a chapter; not in report export; no AI explanations; with 1 full mock most statuses read "insufficient".
+
+=====
+SECTION 9 - ROADMAP (build order) and NEXT POINTER
+================================================================================
+>>> NEXT: Stage 4 module 6 = A6 Panic Drill (then A7 Rival Twin, A10 Nemesis, B8 Ghost ladder). B2, B1, B4, B7, A5 are DONE. <<<
+STAGE 3.5  DONE: N2 Back/edge-swipe navigation; N1 post-exam question panel + enlarged
+           viewer with next/previous. (Optional extras you may ask for: classify/star inside viewer.)
+STAGE 4    [DONE] B2 Auto-Confidence; B1 Replay Theater; B4 Mock DNA; B7 Mistake Autopsy; A5 Brain Clock.  [OPEN] A6 Panic Drill, A7 Rival Twin, A10 Nemesis,
+           B8 Ghost ladder.
+STAGE 5    Memory: A3 Marks value of formulas, A4 Memory Forecast, B6 Galaxy,
+           A8 Voice recall, forgetting curve, B10 streak/levels, A9 Wrapped.
+STAGE 6    Design system + Command Center (B5 War Room), look-and-feel pass,
+           accessibility, Exam Day Mode, revision calendar.
+STAGE 7    Remaining spec items (section 8) + FULL CONTROL AUDIT + real-device
+           test + APK build.
+RULE: after every module -> report .txt + update this file + zip.
+
+================================================================================
+SECTION 10 - HOW TO TEST (so any chat can repeat it)
+================================================================================
+cd nexora-jee/tests ; python3 tN_xxx.py   (headless Chromium, bundled real backup
+  at www/data/seed_backup.json, loaded via "Load bundled backup" or fixture.js)
+NEW: t51_brain_clock.py (24 checks: windows recomputed independently, synthetic known-answer papers, screen, controls, layout, search).
+NEW: t49_fab.py (radial menu, 43 checks), t50_back_inline.py (inline chapter questions + mocked native back, 33 checks). t42 now switches to the classic bar for its bar-click step.
+NEW in Stage 4: t48_mistake_autopsy.py (30 checks: list/sort/lost, cause = IC.err.effective, recall link recomputed independently, screen, viewer line+button, data untouched, layout 320/390/768, search).
+NEW in Stage 4: t47_mock_dna.py (45 checks: five axes recomputed independently, insufficient-data paths, screen, compare/series via in-memory clone, card privacy + offline, layout 320/390/768, picker/prev/next, search).
+NEW in Stage 4: t46_replay_theater.py (86 checks: engine truth recomputed independently - score at 9 times, zone minutes, drought/stay, insufficient-data
+  paths, paused attempt; screen, slider/strip/step/palette/play/pause/zone-play, clip download + clip page plays offline, privacy of the clip,
+  layout 320/390/768, picker, prev/next, Back, search phrases, stored attempts untouched).
+NEW in Stage 4: t45_autoconf_layout.py (39 checks: engine truth + insufficient-data paths, screen, viewer line, layout at
+  320/390/768, picker, prev/next, sticky bar, Back, search button + search finds the new screen).
+KNOWN STALE TESTS (fail identically on the ORIGINAL Stage 3.5 zip, so not caused by new work; fix when convenient):
+  t10.py (clicks an element that no longer exists), t21_part1_untested.py (waits for button 'Clear confirmed cause').
+Regression set that must keep passing: t20 (68 analysis subsections x 3 widths), t45, t46, t47, t48, t49, t50, t51,
+  t22 (Part 6), t32 (Part 2), t33 (Part 3), t34 (pause), t35, t40, t41, t42 (back nav),
+  t43 (question panel), t44 (exam guard skip), t10 (exam back-guard line).
+NOTE: some old tests hardcode /home/claude/app/nexora-jee and /home/claude/work/src/nexora-jee:
+  symlink those paths to the project folder before running.
+Always check: no page errors, no horizontal overflow at 320/390/768 px, existing
+  recall screens unchanged.
+
+================================================================================
+SECTION 11 - PROMPT TO START THE NEXT CHAT
+================================================================================
+"Read NEXORA_MASTER_PLAN.txt and the attached project zip. Continue from the
+NEXT pointer. Follow every rule in section 2. After each module give me the
+module report .txt, the updated master file and the zip."
+================================================================================
+
+================================================================================
+SECTION 12 - UI PATTERN FOR THE ANALYSIS (requested by the user; follow it for every new screen)
+================================================================================
+Problem reported (screenshot): header pills, export button and a sideways-scrolling tab strip were crammed together; tabs were
+cut off ("ary", "06 Histo"); the long Summary page had no visible structure.
+Solution built (Layout v2, DONE):
+ LEVEL 0 header   : paper title; ONE status line (condition label, paused/interrupted detail in a warning style); one meta line
+                    (date - mode - minutes used); three equal buttons: Search this paper | Question panel | Export report.
+ LEVEL 1 sections : 01-07 as a wrapping tile grid (4 per row on phones, 3 under 360 px, 7 on tablets). Number + glyph + short name.
+                    Selected = thicker border + bold + dot + aria-selected (never colour alone).
+ LEVEL 2 subsection: STICKY bar under the grid: "02 - Performance Diagnostics   2 of 9" + [ < ] [ B - Chapters v ] [ > ].
+                    Picker opens a clean list of every subsection (tick on the current one). < > walk through the whole report in
+                    reading order and continue into the next/previous section. Esc closes the picker.
+ LEVEL 3 content  : cards with more padding; Summary grouped under headings "Where the marks went", "Strengths & weaknesses",
+                    "What to do next"; evidence legend folded into one line; "How was this calculated?" kept on every figure.
+ New subsections add themselves by pushing [key,name] into the AN_SECS entry (as s3-ui.js and s4-ui.js do) and get the picker,
+ prev/next, search index and tests (t20 loops AN_SECS) for free.
+Ideas NOT done yet (offer when asked): collapse long tables into "show more", per-section short descriptions in the picker,
+ "pin favourite subsections", swipe left/right between subsections, section progress ("reviewed 3 of 9").
+
+================================================================================
+APPENDIX A - ORIGINAL 23-SECTION SPECIFICATION, FEATURE BY FEATURE (nothing dropped)
+Key: [x] built+tested  [~] partly / needs verification in the final audit  [ ] open
+================================================================================
+SPEC 2 - After-Exam Analysis, 7 sections (all subsections of each):
+ [x] 01 Executive Summary   [x] 02 Performance Diagnostics (A subjects, B chapters, C topics, D question types,
+     E difficulty, F coverage, G recall vs application, H mastery matrix, + Question explorer)
+ [x] 03 Time & Exam Behaviour (A-J incl. Decision Replay, Final 30-min)   [x] 04 Mistake Intelligence (A-I)
+ [x] 05 Strategy Laboratory (A-I)   [x] 06 Historical Intelligence (A-J)   [x] 07 Next Exam Mission (A-I)
+ [x] evidence labels, sample sizes, "How was this calculated?", report export HTML/JSON without API keys, search inside report
+SPEC 3 - Unified Intelligence Core: [x] central engine (ic-*.js, p2/p3/p6/s3 engines), insight records with evidence,
+ versioning; [~] quality-validator completeness (IC.issuesHtml exists; audit that all 16 checks of spec 18 are covered).
+SPEC 4 - Advanced diagnostics (24 methods: accuracy decay, fatigue, time-pressure, confidence calibration, switching,
+ first/second pass, difficulty calibration, question-type weakness, marks-per-minute frontier, consistency, abandonment,
+ answer-change outcome, unattempted opportunity, easy-miss, late-exam efficiency, repeated concept, formula selection,
+ units/sign, coverage, practice-vs-exam gap, difficulty-level accuracy, familiarity bias, over-practice, prerequisite
+ weakness): [x] most built in Part 1/Part 6; [~] confirm each of the 24 has a visible screen in the final audit.
+SPEC 5 - Time intelligence + Decision Replay + Time Efficiency Index: [x]
+SPEC 6 - Mistake taxonomy (6 primary categories, records, recurrence, reopening, links): [x] built (04-A..I, vault link)
+SPEC 7 - Opportunity loss + priority formula (P1-P4): [x] Stage 1B
+SPEC 8 - Chapter Mastery Intelligence 2.0 + matrix + drill-down: [x]; prerequisite graph [x]; targeted diagnostic test [x] (generator)
+SPEC 9 - Strategy Lab engines 1-7: [x] Stage 1C (question selection, subject allocation, three-pass, negative marking,
+ simulator, review-time, effectiveness tracker)
+SPEC 10 - Historical intelligence: [x]; difficulty-normalised comparison [~] only where reliable data exists (by design)
+SPEC 11 - Next Exam Mission + recommendation lifecycle + adaptive scheduling: [x]
+SPEC 12 - Futuristic modules A-X:
+ [x] A Digital Twin  [x] B Knowledge dependency graph  [x] C Question DNA  [x] D Adaptive mock generator (existing
+ questions only; no AI questions labelled PYQ)  [x] E Hidden weakness detector  [~] F Revision effectiveness tracker
+ (retention decay + revision windows done; before/immediate/delayed comparison to confirm)  [x] G Exam fatigue detector
+ [x] H Familiarity bias detector  [~] I Marks-per-minute frontier (confirm screen)  [x] J Exam readiness dashboard
+ [x] K Study time allocator  [ ] L Error cluster map (visual)  [~] M Concept transfer analysis  [x] N Anomaly detector
+ [x] O Study ROI  [~] P Exam-condition comparison (separate timed/part/practice/untimed)  [x] Q Error-prevention checklist
+ [x] R Analysis search  [x] S "What should I study now?"  [x] T Exam strategy memory  [~] U Question difficulty
+ calibration (empirical difficulty after 5+ attempts exists)  [x] V Learning transfer score  [x] W Personalised
+ revision windows  [ ] X Report comparison before/after an algorithm upgrade
+SPEC 13 - Exam-mode Pause (warning text, Continue Exam / Pause Anyway, freeze, resume, repeated-pause reminder, final
+ report label, exclude-interrupted toggle, strict mode, lifecycle safeguards): [x] 24/24 tests;
+ [~] confirm Settings toggles + "Interrupted" label in history lists; [ ] test OS-kill during pause on device.
+SPEC 14 - NTA import: "Shift Difficulty & Marks-to-Percentile Research", "Copy Shift Analysis Prompt" (exact text),
+ shift profile, manual curve entry, AI-paste review gate, cautious interpolation, official/unofficial labels,
+ conflicting sources widen range, never marks% as percentile, no AIR: [x]; [ ] clipboard inside APK to test.
+SPEC 15 - Primary Equation Recall preserved: [x] (never modified; only optional additions allowed).
+SPEC 16 - App-wide features:
+ [x] A global search  [x] B universal command/quick action  [x] C home dashboard card  [x] D study session tracker
+ [ ] E revision calendar  [~] F custom test builder upgrade (adaptive generator exists; templates/filters open)
+ [ ] G Question Vault improvements  [x] H personal notes (backup included)  [x] I progress milestones
+ [ ] J Exam Day Mode  [~] K accessibility (reduced animation honoured; full audit open)
+ [~] L data portability (backup/restore, report export exist; export selected mock data / undo to confirm)
+ [x] M offline-first
+SPEC 17 - Statistical quality (medians, rolling averages, sample sizes, no mixing of marking schemes/papers/percentile
+ and percentage, paused vs uninterrupted separated): applied throughout; re-check in final audit.
+SPEC 18 - Report quality validator (16 consistency checks): [~] see SPEC 3.
+SPEC 19 - Architecture/security (versioned schema, backup before migration, no API keys in exports, validated imports,
+ Android WebView compatibility): [x] in place; [~] device checks pending.
+SPEC 20 - Tests: regression + new-analysis + pause + percentile + UI + real-device: [x] browser-level; [ ] real device.
+SPEC 21 - Milestones 1-10: [x] 1-8 (audit, core, structured UI, diagnostics, strategy lab, historical/mission,
+ pause, NTA import) ; [~] 9 futuristic (see list above) ; [ ] 10 complete validation.
+SPEC 22 - Definition of done: every existing feature present; user data intact; recall intact; no dead buttons;
+ all tests pass; device limits reported.
+SPEC 23 - FINAL AUDIT: master checklist of EVERY screen/nav item/tab/button/icon button/dropdown/input/checkbox/toggle/
+ filter/search/modal/confirm dialog/import/export/backup/restore/question-nav/exam control/pause-resume/timer/submit/
+ retest/chart interaction/settings/theme/notification/recall control/formula-sheet action/AI action/report action,
+ each with: name, expected behaviour, test performed, PASS/FAIL/NOT TESTED, device, issue, fix, retest. Final response
+ must list: modifications, preserved, upgraded, new, migration details, test results, control audit summary, known
+ limitations/untested, recall preserved, data preserved, APK/build instructions.
+
+
+================================================================================
+APPENDIX B - MODULE 14: COMMAND CENTRE (futuristic home) - DONE D1-D3
+================================================================================
+Files: styles/cc.css, js/cc-data.js, js/cc-ui.js, tests/t52_command_centre.py (50/50), reports/MODULE_14_COMMAND_CENTRE.txt.
+Setting: Settings > Home layout (Command centre | Classic); S.set.hl. Original home kept inside "Classic dashboard".
+Design system: tokens in cc.css (colour roles r,g,b, spacing, radii, type, motion, glass materials g0-g3). Reuse them for every later screen.
+STILL OPEN (design): D4 FAB visual upgrade; cinematic page transitions; question-solving screen polish; exam screen only if explicitly requested;
+  themed empty/success/error/confirm dialogs app-wide; landscape layouts; apply tokens to Analysis/Mock/Vault screens; galaxy topic level.
+BACKLOG STATUS: A3 Marks Value of Every Formula still open (design notes: link = subject+chapter(+topic); equal split of lost marks; label inferred).
+
+================================================================================
+STAGE 5.1 — SENTINEL / PYQ PROVENANCE ADDENDUM (2026-12-18)
+================================================================================
+- Product direction correction: Nexora is the recall engine and mock analytics source; JARVIS is a Sentinel / accountability coordinator, not a JEE doubt-solving tutor; Hold Fast remains enforcement owner.
+- Import source classification required: real_pyq / custom; legacy unknowns must be explicitly reclassified.
+- Chapter Intelligence aggregate now filters to real_pyq full-length timed, non-interrupted mocks by default. Existing 45 sorting choices and question drill-down remain.
+- Nexora Android plugin publishes only the three daily recall completion flags to JARVIS. Integration contract: NEXORA_JARVIS_INTEGRATION.md.
+- Tests added: tests/test_pyq_classification.js and tests/test_nexora_sentinel_status.js.
+- NEXT: build Android APK and test plugin; implement UID-validated receiver and break-time Nexora recall nudges in JARVIS; integrate read-only Hold Fast context; implement performance-summary contract; run physical-device and regression tests.

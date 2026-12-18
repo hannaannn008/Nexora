@@ -1,0 +1,26 @@
+NEXORA JEE - MODULE 14 REPORT: COMMAND CENTRE HOME (futuristic dashboard, phase D1-D3)
+Files NEW: www/styles/cc.css (design tokens + dashboard), www/js/cc-data.js (data engine), www/js/cc-ui.js (screen), tests/t52_command_centre.py (50/50 PASS).
+Files EDITED (minimal): www/index.html (1 css + 2 script tags). Nothing else touched. No existing function was replaced: Home VIEW is wrapped, Settings is wrapped (adds one card).
+
+PHASES DONE
+D1 AUDIT: old Aether home = 4,086 px of ~20 near-identical rounded cards (countdown, Nexi, sessions x3, plan, rank, quests, explore grid ...). Replaced by a layered, hierarchical dashboard. The complete old home remains inside "Classic dashboard · every original card" (and Settings > Home layout > Classic).
+D2 DESIGN SYSTEM (cc.css): colour roles as r,g,b triplets (primary violet, secondary ion cyan, highlight plasma pink) mapped per theme (aether, nexus, neural, pink, racer, sketch); spacing 4-32, radii 12/18/26/pill, type scale, motion tokens, 4 glass materials (g0-g3) with blur ONLY when body[data-lite=0] and solid fallback otherwise; focus ring; reduced-motion rules; system fonts only (offline).
+D3 HOME: (1) cinematic ambient (3 light sources, scientific grid, <=10 CSS particles; none in lite/reduced mode; contextual accent via body[data-cx]); (2) hero countdown: tick-ring + energy ring = share of your prep window passed (since your first recorded session) , live H/M/S, date configurable (links to Settings); (3) Preparation intelligence: readiness gauge (P6.readiness), recall accuracy 7d with n, mastered/seen, due, latest FULL mock + delta, weakest chapters (3+ answers, <60%), suggestion only with 20+ answers; (4) Today's mission: 3 sessions + due + mistakes + open mock-mission tasks, all real buttons; user can reorder/hide/reset (stored in IC.store().cc); (5) Subject command panels with distinct colour+glyph, coverage ring, accuracy (n), due, mastered, latest full-mock accuracy, expandable focus chapters + "Recall <subject>"; (6) Quick-action dock (8 real actions); (7) Knowledge Galaxy: 107 chapters from your recall bank, node size = items, state by ring style + symbol + word (Weak, Revision due, Mastered, Developing, New; rule printed), tap/keyboard select, detail panel, "Practise this chapter" (real recall session), accessible List & search alternative; (8) Living analytics: mock score line (full mocks only, % of max), recall accuracy last 14 days (bars with n<5 outlined), revision-progress stack; sample sizes and periods printed; (9) skeleton/empty/not-enough-data states; entrance stagger, press feedback, pointer "magnetic" tilt on fine pointers.
+Honest labelling: no invented numbers. Readiness is the app's existing gated estimate, not a predicted score. Galaxy states are rules on YOUR attempts.
+
+TESTS (browser, real bundled data)
+t52: 50/50 PASS - countdown = configured date (and live ticker, past date, changed date); intelligence figures recounted independently; subject numbers recounted; mission reorder/hide/reset + persistence; Start runs real session; galaxy nodes = chapters, no overlaps (min gap 3.9 units), keyboard, search/list, Practise starts a chapter session; analytics series; classic home preserved; Settings card; reduced-motion; 320/390/768 px (no overflow, all buttons >=44 px); 6 themes (contrast >=4.5); build time 71 ms, 1,199 elements; recall/mock/vault data untouched.
+Regression PASS: t49 FAB 43/43, t50 back/inline 33/33, t50_chapters 0 errors, t31 smoke at 3 widths, t45 39/39, t20 (68 analysis subsections x 3 widths).
+BUG FOUND AND FIXED BY TESTS: Racer theme (light striped background) made white text unreadable -> dark base for that theme.
+
+NOT DONE / NOT VERIFIED (be honest)
+- NOT TESTED on a real Android phone: frame rate on mid-range hardware, backdrop blur fallback, touch feel, APK.
+- NOT DONE yet: radial FAB visual upgrade (FAB left untouched on purpose), cinematic page transitions between screens, polished question-solving screen, exam screen (deliberately untouched), themed empty/success/error dialogs outside Home, landscape-specific layouts, galaxy at topic level (topics are listed in the chapter detail).
+- Galaxy counts 107 chapters because the recall bank uses its own chapter names (not the 56 syllabus names).
+- Intelligence "suggested next" duplicates the top mission when both come from the same recommendation.
+- Not merged here: A3 Marks Value of Every Formula (engine written on an older base, untested as a screen). A5 Brain Clock already exists in your m6 zip (my duplicate was dropped).
+
+WHAT TO DO NEXT
+1. Build APK, open Home on your phone, check smoothness; in Settings > Reduce animations / Home layout test both choices. Tell me anything laggy and I will switch that effect off in lite mode.
+2. Say "D4" for: FAB visual upgrade, screen transitions, question-solving screen polish (reading + maths notation), empty/success/error dialogs.
+3. Say "merge A3" to add Marks Value of Every Formula; or "A6" for Panic Drill (master pointer).

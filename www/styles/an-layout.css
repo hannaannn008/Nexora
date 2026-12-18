@@ -1,0 +1,87 @@
+/* styles/an-layout.css - After-Exam Analysis LAYOUT v2: more air, clear levels, no sideways-scrolling tabs.
+   Uses the active theme's variables. Touch targets >= 44px. Selection is never colour alone (bold + marker + aria-selected).
+   No blur, no animated layers (keeps scrolling smooth on low-end phones). */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---- header ---- */
+.an-head2{margin:2px 0 18px;display:flex;flex-direction:column;gap:12px}
+.an-status{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:10px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--gl);font-size:13.5px}
+.an-status.warn{border-color:var(--no);border-left-width:5px}
+.an-status.warn .an-st1{color:var(--no)}
+.an-st2{color:var(--mu);font-size:13px}
+.an-meta{display:flex;flex-wrap:wrap;gap:2px 0;color:var(--mu);font-size:13.5px;padding:0 4px}
+.an-meta span+span::before{content:"·";margin:0 9px;opacity:.7}
+.an-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.an-acts .an-b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:normal;text-align:center;line-height:1.15;font-size:12.5px;padding:8px 6px;min-height:56px;margin:0}
+.an-acts .an-b span{font-weight:600}
+/* ---- section grid (replaces the scrolling pill row) ---- */
+.an-nav.an-v2{margin:0 0 10px}
+.an-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.an-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:62px;padding:8px 4px;white-space:normal;text-align:center;line-height:1.15}
+.an-tile .an-no{font-size:10.5px;font-weight:700;color:var(--mu);letter-spacing:.04em}
+.an-tile .an-ic{font-size:17px;line-height:1.1}
+.an-tile .an-lb{font-size:12px;overflow-wrap:anywhere}
+.an-tile.sel{border-width:2px;box-shadow:none;background:color-mix(in srgb,var(--a) 14%,var(--gl))}
+.an-tile.sel::before{content:none}
+.an-tile.sel::after{content:"●";position:absolute;top:4px;right:6px;font-size:9px;color:var(--a)}
+.an-tile.sel .an-no{color:var(--a)}
+@media(max-width:359px){.an-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:640px){.an-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+/* ---- sticky context bar: where am I + move around ---- */
+.an-ctx{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -14px 16px;padding:10px 14px 12px;border-bottom:1px solid var(--bd);box-shadow:0 6px 10px -8px rgba(0,0,0,.6)}
+.an-crumb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 6px}
+.an-cs{font-weight:800;font-size:15px}
+.an-cn{color:var(--mu);font-size:12.5px;white-space:nowrap}
+.an-step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+.an-sb{display:flex;align-items:center;justify-content:center;font-size:22px;padding:0;min-height:46px}
+.an-sb[disabled]{opacity:.35;cursor:default}
+.an-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;white-space:normal;text-align:left;font-weight:700;font-size:14.5px;border-color:var(--a)}
+.an-pick .an-pc{color:var(--a);font-size:14px}
+.an-pick[aria-expanded="true"] .an-pc{transform:rotate(180deg)}
+.an-menu{margin-top:8px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:56vh;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.an-menu[hidden]{display:none}
+@media(min-width:480px){.an-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.an-menu .an-t{width:100%;justify-content:flex-start;text-align:left;white-space:normal;min-height:46px;padding:8px 12px;font-size:14px}
+.an-menu .an-t.sel{box-shadow:none;border-width:2px;background:color-mix(in srgb,var(--a) 12%,var(--gl))}
+.an-menu .an-t.sel::before{content:"✓ ";font-weight:800}
+/* ---- body: more room and a clear hierarchy ---- */
+.an-body .g{padding:16px;margin-bottom:16px}
+.an-body .an-card .t1,.an-body .an-pend .t1{font-size:16.5px;line-height:1.3;margin-bottom:10px}
+.an-body .sub{line-height:1.55}
+.an-body .an-card>.sub+.sub,.an-body .an-card>div+div{margin-top:6px}
+.an-body .an-kgrid{gap:12px;margin-bottom:20px}
+.an-body .an-kpi{padding:14px}
+.an-body .an-hero{padding:20px 18px}
+.an-body .an-find{padding:12px 0}
+.an-body .an-card td,.an-body .an-card th{padding:8px 6px;font-size:13px}
+.an-body .an-two{gap:0}
+.an-body .an-actions{gap:10px;margin:6px 0 18px}
+.an-body .an-how{margin-top:12px}
+.an-grp{margin:30px 2px 14px;padding-left:12px;border-left:4px solid var(--a)}
+.an-grp h4{margin:0 0 2px;font-size:17px;line-height:1.25}
+.an-grp .sub{font-size:13px}
+.an-body>.an-grp:first-child,.an-body>.an-lead+.an-grp{margin-top:14px}
+.an-lead{margin:0 2px 8px}
+.an-lead h3{margin:0 0 4px;font-size:20px}
+.an-leg2{margin:-6px 0 6px;padding:0 4px}
+.an-leg2>summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--mu);cursor:pointer}
+.an-leg2 .an-legend{margin:0 0 8px;box-shadow:none}
+.an-foot{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+/* Auto-confidence screen (Stage 4 / B2) */
+.s4-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.s4-tiles .g{margin:0}
+.s4-tile{padding:14px}
+.s4-th{display:flex;gap:8px;align-items:center;font-size:14px}
+.s4-sym{font-size:18px;color:var(--a)}
+.s4-n{font-size:30px;font-weight:800;line-height:1.1;margin:6px 0 2px}
+.s4-stack{display:flex;height:16px;border-radius:9px;overflow:hidden;border:1px solid var(--bd);background:var(--gl);margin:6px 0 10px}
+.s4-stack i{display:block;height:100%}
+.s4-sure{--c:var(--ok)}.s4-steady{--c:var(--mu)}.s4-hesitant{--c:var(--b,#3b82f6)}.s4-guess{--c:var(--no)}
+.s4-stack i,.s4-leg i{background:var(--c)}
+.s4-stack i.s4-steady{opacity:.55}.s4-leg i.s4-steady{opacity:.55}
+.s4-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
+.s4-leg span{display:inline-flex;align-items:center;gap:6px}
+.s4-leg i{display:inline-block;width:12px;height:12px;border-radius:4px}
+.s4-tile{border-left:4px solid var(--c)}
+.s4-q{min-height:40px;padding:4px 12px;font-weight:700}
+@media(min-width:640px){.s4-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.an-pick .an-pc{transition:none}}

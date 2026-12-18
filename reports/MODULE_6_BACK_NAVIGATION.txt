@@ -1,0 +1,40 @@
+NEXORA JEE - STAGE 3.5 - MODULE 6 REPORT: BACK BUTTON / EDGE-SWIPE NAVIGATION (request N2)
+Files: www/js/nav-back.js (new), small patch in www/js/s3-ui.js (search panel now uses the back system), index.html (1 script tag).
+Tests: tests/t42_back_nav.py (24/24 PASS), tests/t44_back_exam_guard.py (PASS), old exam back-guard check in t10 still PASS.
+
+WHAT WAS BUILT
+- The Android Back button and the left/right edge swipe now go to the PREVIOUS SCREEN inside the app instead of closing it.
+  Mechanism: every screen change is recorded in the browser history (the Android WebView's Back calls history-back while
+  entries exist). Nothing in the old router was rewritten; the renderer R() is wrapped and detects screen changes from
+  the app's own state: view, open paper, analysis section + subsection, Arena tab, Stats tab. Scroll position is restored.
+- Examples that now work: Home > Train > Vault > More, then Back x3 returns Vault, Train, Home. Inside an analysis,
+  Back returns to the previous section/subsection (Time -> Performance -> Summary) and then leaves the analysis.
+- Overlays are "layers": Back closes the top layer first and stays on the same screen. Done for the search panel and
+  the new question viewer. Closing a layer with X / Esc / tap-outside leaves no stale entry (next Back leaves the screen).
+- Tapping a search result that navigates somewhere: Back returns to the screen you searched from (not the search panel).
+- Home screen: first Back shows "Press Back again to exit"; a second Back within ~2.4 s exits. If you do not press again the
+  history is re-armed, so Back works normally again.
+- Exam mode is untouched: while an exam is on screen the existing leave-protection dialog still appears. After the exam,
+  the exam's own guard entry is skipped, so Back from the result goes to the Mock Tests screen, then Home.
+
+VERIFIED (headless Chromium, history.back() = what the hardware Back/edge swipe triggers)
+- Boot/home; 3 screens deep and back; exit-arm toast + re-arm; bottom-nav tap then Back; analysis sections; search panel
+  open/close by Back, Esc and result tap; exam guard entry skipped; no page errors.
+- Regression: t20 (63 analysis subsections x 3 widths), t22, t32, t33, t34 (24/24), t35, t40, t41, t10 back-guard: all PASS.
+
+NOT VERIFIED (be honest)
+- A REAL Android phone/APK. Capacitor's default Android Back calls webView.goBack() when history exists and closes the app
+  at the root, which is what this relies on, but I could not run an APK here. Please test: gesture-nav edge swipe from both
+  edges, 3-button Back, and the "press again to exit" behaviour on Home.
+- iOS swipe-back is irrelevant for the Android APK.
+
+KNOWN LIMITS
+- Back inside a live recall session leaves the session to the previous screen (answers already given are saved by the
+  existing recall engine; an unfinished session is not resumed by Back).
+- Tabs inside a single screen that do not change the view or analysis state (filters, small toggles) do not create entries,
+  by design.
+
+WHAT TO DO NEXT
+1. Build the APK (colab_build_apk.ipynb), install over the old one (same appId, data kept) and try the checks above.
+2. Tell me any screen where Back goes somewhere unexpected; I will add that screen's state to the tracker (one line in nav-back.js).
+3. Optional later: add @capacitor/app for a native exit confirmation (not needed now).

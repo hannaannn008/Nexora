@@ -1,0 +1,62 @@
+/* exam.css — NTA JEE Main CBT look (independent of the app theme) */
+body.exam-on #m,body.exam-on #nv,body.exam-on #fx{display:none!important}
+#exam{position:fixed;inset:0;z-index:1000;background:#fff;color:#333;font-family:Arial,Helvetica,sans-serif;display:none;flex-direction:column;-webkit-user-select:none;user-select:none}
+body.exam-on #exam{display:flex}
+#exam button{min-height:0;font-family:inherit;cursor:pointer}
+#exam *{box-sizing:border-box}
+.xh{background:#f7941d;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap;color:#fff;padding-top:max(8px,env(safe-area-inset-top))}
+.xt{font-weight:800;font-size:20px;letter-spacing:.06em;margin-right:6px}
+.xtabs{display:flex;gap:8px;flex-wrap:wrap}
+.xtab{background:#337ab7;border:1px solid #2e6da4;color:#fff;font-weight:700;font-size:12px;letter-spacing:.1em;padding:9px 14px;border-radius:2px}
+.xtab.on{background:#1f4e79;box-shadow:inset 0 0 0 2px #fff}
+.xmid{margin-left:auto;font-size:14px}.xmid b{background:#fff;color:#c00;padding:4px 10px;border-radius:3px;font-size:17px;font-variant-numeric:tabular-nums}.xmid b.warn{background:#c00;color:#fff;animation:xb 1s infinite}
+@keyframes xb{50%{opacity:.55}}
+.xr{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.xr button{background:#fff;color:#333;border:1px solid #ccc;padding:6px 10px;font-size:12px;border-radius:2px}
+.xb{flex:1;display:flex;min-height:0;position:relative}
+.xl{flex:1;display:flex;flex-direction:column;min-width:0;padding:10px 14px 0 18px}
+.xqh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid #333;padding-bottom:6px;margin-bottom:6px}
+.xqh h3{margin:0;font-size:19px;font-weight:700}.xsec{font-size:12px;color:#555}
+.xz{margin-left:auto;display:flex;gap:4px}.xz button{border:1px solid #bbb;background:#f5f5f5;width:32px;height:28px;font-weight:700}
+.xqa{flex:1;overflow:auto;padding:8px 4px;-webkit-overflow-scrolling:touch}
+.xqa img{display:block;height:auto;max-width:none}
+.xq{font-size:17px;line-height:1.55;font-family:"Times New Roman",serif}
+.xopts{margin:10px 0;display:flex;flex-wrap:wrap;gap:10px 24px}
+.xopt{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #bbb;border-radius:4px;font-size:16px;background:#fafafa;min-width:96px}
+.xopt.on{background:#dff0d8;border-color:#5cb85c}.xopt input{width:20px;height:20px;accent-color:#337ab7}
+.xopts.col{flex-direction:column;gap:8px}.xopts.col .xopt{width:100%}
+.xnum{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin:10px 0}.xnum .xdisp{border:2px solid #337ab7;min-width:200px;min-height:44px;padding:8px 12px;font-size:22px;background:#fff;font-variant-numeric:tabular-nums}
+.xkp{display:grid;grid-template-columns:repeat(3,64px);gap:6px}.xkp button{height:46px;font-size:18px;border:1px solid #aaa;background:#f1f1f1;border-radius:3px}.xkp .w2{grid-column:span 2;font-size:13px}
+.xact{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #333;padding:10px 0 6px}
+.xbtn{border:1px solid transparent;padding:10px 14px;font-size:12.5px;font-weight:700;letter-spacing:.03em;border-radius:2px;color:#fff}
+.xg{background:#5cb85c;border-color:#4cae4c}.xo{background:#f0ad4e;border-color:#eea236}.xbl{background:#337ab7;border-color:#2e6da4}.xw{background:#fff;color:#333;border-color:#ccc}
+.xnav{display:flex;gap:8px;align-items:center;background:#f5f5f5;margin:0 -14px 0 -18px;padding:8px 14px 8px 18px;padding-bottom:max(8px,env(safe-area-inset-bottom));border-top:1px solid #ddd}
+.xnav .sp{flex:1}.xnav .xw{font-weight:700;color:#555}
+.xtog{align-self:center;width:24px;height:60px;background:#000;color:#fff;border:0;font-size:18px;border-radius:3px 0 0 3px;z-index:3}
+.xp{width:310px;border-left:1px solid #ddd;padding:10px 12px;overflow:auto;background:#fff;flex:0 0 310px}
+.xp.hide{display:none}
+.xleg{display:grid;grid-template-columns:1fr 1fr;gap:8px 6px;font-size:12px;margin-bottom:10px}.xleg div{display:flex;align-items:center;gap:6px}
+.xpn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:32px;font-size:12px;font-weight:700;border:1px solid #aaa;background:#e8e8e8;color:#333;padding:0;flex:0 0 auto}
+.xpn.s0{border-radius:3px;background:linear-gradient(#f4f4f4,#ddd)}
+.xpn.s1{background:#d9411e;color:#fff;border-color:#b53517;border-radius:14px 14px 3px 3px / 20px 20px 3px 3px}
+.xpn.s2{background:#2eb82e;color:#fff;border-color:#1e8f1e;border-radius:3px 3px 14px 14px / 3px 3px 20px 20px}
+.xpn.s3{background:#5b2a96;color:#fff;border-color:#3f1c6e;border-radius:50%}
+.xpn.s4{background:#5b2a96;color:#fff;border-color:#3f1c6e;border-radius:50%}
+.xpn.s4::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#2eb82e;color:#fff;font-size:10px;line-height:14px;text-align:center}
+.xpn.cur{box-shadow:0 0 0 3px #f7941d}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px 4px;justify-items:center}
+.xphd{font-weight:700;background:#4a90d9;color:#fff;padding:6px 10px;margin:10px -12px 8px;font-size:13px}
+.xmod{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1100;display:flex;align-items:center;justify-content:center;padding:14px}
+.xmb{background:#fff;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:4px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.xmb h3{margin:0 0 10px}.xmb table{width:100%;border-collapse:collapse;font-size:13px}.xmb th{background:#4a90d9;color:#fff}.xmb th,.xmb td{border:1px solid #ccc;padding:7px;text-align:center}.xmb td:first-child{text-align:left}
+.xmb img{max-width:100%}.xmb p,.xmb li{font-size:13.5px;line-height:1.5}
+@media (max-width:759px){.xp{position:absolute;right:0;top:0;bottom:0;z-index:2;box-shadow:-6px 0 18px rgba(0,0,0,.3)}.xtog{position:absolute;right:0;top:40%}.xh{gap:6px}.xmid{margin-left:0}.xl{padding:8px 10px 0}.xnav{margin:0 -10px}.xbtn{padding:9px 10px;font-size:11.5px}.xkp{grid-template-columns:repeat(3,56px)}.xt{font-size:16px}}
+.xlang{background:#fff;color:#333;border:1px solid #ccc;padding:6px;font-size:12px;border-radius:2px;min-height:0}
+.xlang{width:auto;max-width:130px}
+
+/* exam-mode pause screen */
+.xpz{position:fixed;inset:0;z-index:1090;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.xpb{max-width:480px;width:100%;text-align:center;color:#222}.xpb h3{margin:4px 0 14px;font-size:22px}.xpi{font-size:44px}
+.xpl{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}.xpe{font-size:40px;font-weight:700;color:#b45309;font-variant-numeric:tabular-nums}.xpt{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.xpb p{font-size:13.5px;line-height:1.5;color:#444;margin:14px 0}.xpb .xbtn{width:100%;min-height:52px;font-size:16px}
+#xpbtn[disabled]{opacity:.55;cursor:not-allowed}
+@media(max-width:560px){.xr button{padding:6px 7px;font-size:11px}}

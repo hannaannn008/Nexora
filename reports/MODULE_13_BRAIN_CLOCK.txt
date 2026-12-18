@@ -1,0 +1,30 @@
+MODULE 13 - Stage 4 module 5 - A5 BRAIN CLOCK  (+ radial-menu hardening)
+=========================================================================
+BUILT
+- s4-clock.js (engine), s4-clock-ui.js (screen), styles/s4-clock.css. Subsection "M - Brain clock" inside 03 Time & Exam Behaviour (AN_SECS -> picker, prev/next, search, t20 for free).
+  Search: index keywords only (AL entry "clock"). Controls: scope (all my papers of the same condition / this paper only) and window size (15, 20, 30, 45, 60 min).
+- 1 Energy curve: accuracy of the answers committed in each window of the exam (SVG bars with n under each bar, faded when < 10 answers, "n/a" when < 8), best and worst usable window
+  (needs >= 3 windows with >= 10 answers), table of marks/min and median time per window.
+- 2 "Does accuracy fall after minute M?": cut-points 45..150 min every 15 min (>= 15 answers before, >= 10 after); the biggest drop is shown with an approximate 90% range (normal approximation).
+  If the range reaches zero the app says it cannot be told apart from chance. Labelled exploratory (cut-point chosen after looking) and carries a difficulty caveat.
+- 3 Personal subject order from the energy curve: per subject, accuracy in the first third vs the last third (>= 6 answers in each); if the subjects' drops differ by >= 10 points the most fragile
+  subject goes first and the most robust last; otherwise "no reliable order yet".
+- Honesty: windows are minutes into the exam (the app does not record time of day, said on screen); one paper = "a hint, not a pattern" banner; only papers of the same condition are pooled.
+RADIAL MENU HARDENING (after your report that the old bar still showed and the orb was missing)
+- I could NOT reproduce it: in headless Chromium the orb shows and the old bar is hidden on first launch, after the real splash, on a second launch, and with a mocked native Capacitor.
+- Changes so that the bar can never stay while the orb is missing: the classic bar is hidden only after the orb was built successfully (a failure keeps the bar and logs the error);
+  the CSS shorthand "inset" (not supported before Android WebView 87) was replaced by top/right/bottom/left in fab.css and aether.css.
+- Settings > Navigation menu now prints "Build: Stage 4 · module 5 · radial menu ✓ loaded" (or "✗ not loaded" + the error). If you do not see that line, the phone is running an older build.
+
+VERIFIED (headless Chromium, real backup)
+- t51_brain_clock.py 24/24: the 30-min curve (answers and correct per window) equals an independent recompute on the real paper (48 answered, 1 full paper); synthetic papers with known answers:
+  80% before / 20% after minute 90 is found at minute 90 (-60 points, range lower bound +48) and is clear; a 50% flat paper shows no clear drop; a 6-answer paper shows only n/a and claims nothing;
+  subject rule orders Physics (collapses late) first and Mathematics last; screen, controls (15 min -> 12 windows), picker, data untouched, no overflow / tiny targets at 320/390/768, search "brain clock".
+- Regression: t20 (68 subsections x3 widths), t22, t40, t42, t43, t44, t45, t46 (87/87; the test now expects Brain clock after the Replay theater), t47, t48, t49 (43/43), t50 (33/33) - no failures.
+NOT VERIFIED / LIMITS
+- On the real paper the numbers come from ONE full paper (a hint). Late windows are nearly empty because few answers were committed after minute ~90, and the screen's drop check there ("falls after minute 45, -33 points")
+  is confounded: late answers are often to questions skipped earlier (harder). The screen says so. A pattern needs several full papers.
+- Time of day is not recorded, so this is an exam-clock curve, not a body-clock curve.
+- Thresholds (8 / 10 / 15 / 10 / 6 answers, 10-point spread, 90% range) are fixed display rules, not validated.
+- Radial menu: root cause of "old bar still showing" on your phone is unknown (likely an older build or an old WebView); only a rebuilt APK can confirm. No real-phone test.
+NEXT: Stage 4 module 6 = A6 Panic Drill (then A7 Rival Twin, A10 Nemesis, B8 Ghost ladder).

@@ -1,0 +1,12 @@
+/* components.css — shared v2 components */
+.qimg{display:block;max-width:100%;max-height:300px;margin:8px auto;border-radius:10px;background:#fff;object-fit:contain}
+.fcw{touch-action:pan-y;user-select:none;-webkit-user-select:none;margin:10px 0}.fc{position:relative;min-height:230px;transition:transform .2s;will-change:transform;cursor:grab}
+.fc.back{animation:fcFlip .28s ease-out}@keyframes fcFlip{from{transform:rotateY(80deg);opacity:.4}to{transform:none;opacity:1}}
+.sw-l,.sw-r{position:absolute;top:10px;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;opacity:0;pointer-events:none;border:2px solid}
+.sw-l{left:10px;color:var(--no);border-color:var(--no);transform:rotate(-8deg)}.sw-r{right:10px;color:var(--ok);border-color:var(--ok);transform:rotate(8deg)}
+button,.opt,.btn,select,input,textarea{min-height:44px}input[type=checkbox],input[type=radio]{min-height:0}
+.wrap{overflow-x:auto}.wrap table{min-width:420px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--bd);padding:6px;text-align:left;vertical-align:top}
+pre{white-space:pre-wrap;word-break:break-word}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.no{color:var(--no);border-color:var(--no)}
+details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer}

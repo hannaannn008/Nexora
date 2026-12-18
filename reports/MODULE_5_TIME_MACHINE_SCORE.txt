@@ -1,0 +1,23 @@
+NEXORA JEE - STAGE 3 - MODULE 5 REPORT: TIME MACHINE SCORE
+Where: Analysis -> 01 Executive Summary -> "Time machine". Engine: S3.timemachine(N,k) and S3.timemachineTable(N).
+
+WHAT WAS BUILT (no hindsight)
+- Rule fixed in advance: stop any question after k x your median question time (k = 2, 2.5, 3 shown in a table).
+- Replay of the real paper: a capped question that was CORRECT loses its marks (conservative); capped WRONG answers
+  avoid their penalty; capped unattempted ones save time.
+- Saved minutes are re-invested only in unattempted, uncapped questions with positive expected marks per minute
+  (accuracy from your OTHER papers: chapter, else subject; your median time for that subject), only while saved time lasts.
+- Result = measured replay + estimated part, shown as a range. Lists: questions to stop early, questions to attempt
+  instead (expected marks and minutes), sensitivity table. Evidence badges and a "How was this calculated?" note.
+
+VERIFIED ON YOUR REAL PAPER
+- Cap at 2.5x median = 4:26. 8 questions exceed it. Measured replay = 126 (vs actual 122: +4 from avoided penalties
+  minus correct answers cut). With only one real paper there is no evidence to pick extra questions, so the estimate
+  part is 0 and the screen says so.
+- With a synthetic second paper: 11 questions picked, 24.1 min saved / 21.1 min re-invested, range 148-168.
+NOT VERIFIED: realism of the estimate with real multi-paper data; it is a range, never a promise.
+
+WHAT TO DO NEXT
+1. After a second real full paper, re-open this screen; the re-invested part will appear.
+2. Try the 2x / 2.5x / 3x chips and see which cap is stable; Stage 3 does not auto-adopt a rule.
+3. Stage 4 (Rival Twin, Nemesis Mock) will reuse this replay logic.

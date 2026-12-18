@@ -1,0 +1,28 @@
+NEXORA JEE - STAGE 3 - MODULE 3 REPORT: BLACK BOX CRASH REPORT
+Where: Analysis -> 01 Executive Summary -> "Black box". Engine: S3.blackbox(N).
+
+WHAT WAS BUILT (all from the recorded timeline, rule-based)
+1. Trigger: a subject that used >=20% (and >=8 min) more than an even split of the allotted time AND earned fewer
+   marks per minute than your other subjects.
+2. Consequences, shown only for subjects visited AFTER the trigger, and only when the time shortfall is >=5 min and
+   either a question was never opened or >=2 quick (<20 s) attempts were wrong. Also accuracy before vs after (needs
+   >=5 answers on each side and a >=15 point drop).
+3. Cost: marks lost on the downstream questions (measured) + the plausibly recoverable part (estimate, from the
+   opportunity engine).
+4. Each link prints its evidence numbers. If no threshold is met the screen says "No clear chain found" (honest).
+5. Separate "Late-exam fade" chain when last-third accuracy is >=15 points below earlier accuracy.
+6. The "black box": top 3 time sinks (time, multiple of your median, result).
+Wording is "supported by the timeline", never "proved".
+
+VERIFIED ON YOUR REAL PAPER
+- No subject-trigger chain met the thresholds. One chain was found: Late-exam fade, 25 marks lost on late-third misses.
+- Top 3 time sinks are listed with time and x-median.
+- Your earlier example ("Maths took 77 min -> 31 min left for Chemistry...") is exactly what the trigger chain would
+  print; it is NOT claimed for this paper because the data did not meet the thresholds here.
+NOT VERIFIED: a trigger chain on real data (needs a paper where one subject over-ran). Logic exercised only by code
+reading and the structure of the real timeline.
+
+WHAT TO DO NEXT
+1. Import or take a paper where one subject over-runs, and check the chain reads correctly.
+2. If thresholds feel too strict/loose (20%, 8 min, 5 min, 20 s, 15 points), tell me and I will tune them.
+3. Stage 4 builds Exam Replay Theater on the same timeline for a visual version.

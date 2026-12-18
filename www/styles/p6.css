@@ -1,0 +1,33 @@
+/* styles/p6.css — Part 6 Intelligence Lab. Uses the active theme's variables so it follows every theme.
+   Rules: no horizontal overflow, touch targets >= 44px, status is never shown by colour alone (glyph + text), no animated layers. */
+.p6back{width:auto;margin:0 0 8px;padding:8px 12px;min-height:44px}
+.p6bar{height:10px;border-radius:99px;background:var(--gl);border:1px solid var(--bd);overflow:hidden;margin:8px 0}
+.p6bar i{display:block;height:100%;background:var(--a);border-radius:99px}
+.p6v{float:right;font-weight:800;color:var(--a)}
+.p6big{border-color:var(--a)}
+.p6num{font-size:44px;font-weight:900;line-height:1.1;color:var(--a)}.p6num small{font-size:16px;color:var(--mu);font-weight:600}
+.p6how{margin-top:6px}.p6how summary{cursor:pointer;font-size:12px;color:var(--mu);min-height:32px;padding:6px 0}.p6how[open] summary{color:var(--tx)}
+.p6row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;min-height:48px;color:var(--tx);font:inherit;cursor:pointer;touch-action:manipulation}
+.p6row>div{min-width:0;overflow-wrap:anywhere}
+.p6ic{flex:0 0 28px;font-size:20px;text-align:center}
+.p6cur{border-color:var(--a);box-shadow:inset 4px 0 0 var(--a)}
+.p6st{flex:0 0 auto;min-width:26px;text-align:center;font-weight:900;font-size:16px;color:var(--mu)}
+.p6st-weak{color:var(--no)}.p6st-strong{color:var(--ok)}.p6st-dev{color:var(--a)}
+.p6sel{border-color:var(--a)}
+.p6svg{display:block;max-width:100%;height:auto;margin:8px 0}
+.p6n{cursor:pointer;outline:none}.p6n rect{fill:var(--gl);stroke:var(--bd);stroke-width:1.5}.p6n text{fill:var(--tx);font-size:9.5px;font-weight:600}
+.p6n.c rect{stroke:var(--a);stroke-width:2.5}
+.p6n-weak rect{stroke:var(--no);stroke-dasharray:4 2}.p6n-strong rect{stroke:var(--ok)}.p6n-dev rect{stroke:var(--a)}.p6n-nodata rect{stroke-dasharray:1 3}
+.p6n:focus rect{stroke-width:3}
+.p6e{stroke:var(--mu);stroke-width:1.5;fill:none}.p6more{fill:var(--mu);font-size:10px}
+.p6arow{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--bd);padding:10px 0;color:var(--tx);font:inherit;min-height:44px;overflow-wrap:anywhere}
+.p6arow span{font-size:12px;color:var(--mu)}
+button.p6arow{cursor:pointer}
+.p6home .p6top{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--gl);border:1px solid var(--a);border-radius:14px;padding:10px 12px;color:var(--tx);font:inherit;cursor:pointer;min-height:48px;touch-action:manipulation}
+.p6home .p6top>span{font-size:22px}.p6home .p6top>div{min-width:0}.p6home .p6top small{display:block;color:var(--mu);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.p6kv{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:13px;color:var(--mu)}.p6kv b{color:var(--tx)}
+.p6quick{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}
+.p6quick button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;padding:6px 0;border-radius:12px;border:1px solid var(--bd);background:var(--gl);color:var(--tx);font:inherit;font-size:10px;cursor:pointer;touch-action:manipulation}
+.p6quick button span{font-size:17px}
+@media (max-width:340px){.p6quick{grid-template-columns:repeat(3,1fr)}}
+#m select,#m input[type=search]{max-width:100%}

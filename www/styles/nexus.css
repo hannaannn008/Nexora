@@ -1,0 +1,125 @@
+/* nexus.css — "Nexora Quantum" theme: neon futurism + 3D neumorphism.
+   PERFORMANCE RULES (do not break):
+   - animate ONLY transform / opacity (compositor-only). Never animate box-shadow, filter, blur, width, background-position.
+   - NO backdrop-filter, NO filter:blur on live elements, NO mask on animated layers.
+   - depth = static layered box-shadows (rasterised once and cached by the GPU).
+   - press feedback = transform + instant shadow swap (no shadow transition). */
+
+:root[data-t=nexus]{color-scheme:dark;
+ --bg:#060912;--tx:#e9efff;--mu:#8794bd;--a:#19e6ff;--b:#8b5cff;--m:#ff3df2;--am:#ffb020;--ok:#2dffb0;--no:#ff4d8d;
+ --gl:rgba(120,140,255,.07);--bd:rgba(130,150,255,.2);--g1:#161e40;--g2:#0c1128;--nv:#0b1022;--bt:#021018;
+ --tr:22px;--br:16px;--ent:rise;--press:none;
+ --sh-out:9px 9px 20px rgba(2,4,14,.72),-6px -6px 16px rgba(110,130,255,.07);
+ --sh-in:inset 1px 1px 1px rgba(255,255,255,.07),inset -1px -1px 2px rgba(0,0,0,.35);
+ --sh-pressed:inset 6px 6px 14px rgba(2,4,14,.75),inset -4px -4px 10px rgba(110,130,255,.09);
+ background:#060912}
+:root[data-t=nexus] body{background:#060912;padding-bottom:104px}
+/* the old faint grid overlay becomes a single static, fixed neon-grid layer (composited once) */
+:root[data-t=nexus] body::before{background-image:linear-gradient(rgba(130,150,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(130,150,255,.045) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 0,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 0,#000,transparent 75%)}
+
+/* ---------- live background (inside #fx, compositor-only motion) ---------- */
+.nxa,.nxb{position:absolute;border-radius:50%;will-change:transform;contain:strict}
+.nxa{width:120vmax;height:120vmax;left:-45vmax;top:-70vmax;background:radial-gradient(closest-side,rgba(139,92,255,.34),transparent);animation:nxd1 22s ease-in-out infinite alternate}
+.nxb{width:110vmax;height:110vmax;right:-55vmax;top:8vh;background:radial-gradient(closest-side,rgba(25,230,255,.20),transparent);animation:nxd2 26s ease-in-out infinite alternate}
+@keyframes nxd1{to{transform:translate3d(14vmax,10vmax,0) scale(1.08)}}
+@keyframes nxd2{to{transform:translate3d(-12vmax,-8vmax,0) scale(1.12)}}
+.nxgw{position:absolute;left:0;right:0;bottom:0;height:42%;overflow:hidden;contain:strict;-webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.55) 45%,transparent 100%)}
+.nxg{position:absolute;left:-60%;right:-60%;top:0;bottom:-44px;will-change:transform;transform:perspective(380px) rotateX(64deg) translate3d(0,0,0);transform-origin:50% 0;
+ background-image:linear-gradient(rgba(25,230,255,.30) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(139,92,255,.30) 1.5px,transparent 1.5px);background-size:44px 44px;opacity:.55;animation:nxg 5s linear infinite}
+@keyframes nxg{to{transform:perspective(380px) rotateX(64deg) translate3d(0,44px,0)}}
+.nxp{position:absolute;bottom:-12px;width:3px;height:3px;border-radius:50%;background:var(--a);box-shadow:0 0 8px var(--a);will-change:transform,opacity;animation:rs linear infinite}
+body[data-lite="1"] .nxa,body[data-lite="1"] .nxb,body[data-lite="1"] .nxg{animation:none;will-change:auto}
+
+/* ---------- typography ---------- */
+:root[data-t=nexus] h1{color:var(--a);text-shadow:0 0 14px rgba(25,230,255,.55);letter-spacing:.22em}
+:root[data-t=nexus] h2{color:var(--tx);letter-spacing:.04em}
+:root[data-t=nexus] .t1{letter-spacing:.02em}
+:root[data-t=nexus] .mu,:root[data-t=nexus] .sub{color:var(--mu)}
+
+/* ---------- cards: soft-extruded dark glass with a neon top edge ---------- */
+:root[data-t=nexus] .g{background:linear-gradient(145deg,var(--g1),var(--g2));border:1px solid rgba(130,150,255,.16);border-radius:var(--tr);box-shadow:var(--sh-out),var(--sh-in)}
+:root[data-t=nexus] .g::before{inset:0 14% auto 14%;height:1.5px;background:linear-gradient(90deg,transparent,var(--a),var(--b),transparent);opacity:.7}
+:root[data-t=nexus] button.g{transition:transform .1s}
+:root[data-t=nexus] button.g:active{transform:scale(.975);box-shadow:var(--sh-pressed),0 0 0 1px rgba(25,230,255,.45)}
+@media (hover:hover){:root[data-t=nexus] button.g:hover{border-color:rgba(25,230,255,.55);box-shadow:var(--sh-out),var(--sh-in),0 0 18px rgba(25,230,255,.22)}}
+:root[data-t=nexus] #m>button.g:not(.sess){padding-right:38px}
+:root[data-t=nexus] #m>button.g:not(.sess)::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;line-height:1;color:var(--a);text-shadow:0 0 10px var(--a)}
+
+/* ---------- buttons: tactile 3D neon keys ---------- */
+:root[data-t=nexus] .btn{background:linear-gradient(180deg,#46f6ff 0%,#19c8ff 42%,#6a5cff 100%);color:var(--bt);border:0;border-radius:16px;font-weight:800;letter-spacing:.05em;padding:13px 16px;margin-bottom:7px;
+ box-shadow:0 5px 0 #1c2a96,0 11px 22px rgba(25,200,255,.34),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .08s;position:relative}
+:root[data-t=nexus] .btn:active{transform:translate3d(0,4px,0);box-shadow:0 1px 0 #1c2a96,0 4px 10px rgba(25,200,255,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+:root[data-t=nexus] .btn.s{background:linear-gradient(145deg,#1a2350,#0e1330);color:var(--a);border:1px solid rgba(25,230,255,.38);text-shadow:0 0 10px rgba(25,230,255,.45);
+ box-shadow:0 4px 0 #070b1c,0 8px 16px rgba(2,4,14,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+:root[data-t=nexus] .btn.s:active{box-shadow:0 0 0 #070b1c,inset 4px 4px 10px rgba(2,4,14,.7),inset -2px -2px 6px rgba(110,130,255,.1)}
+:root[data-t=nexus] .opt{background:linear-gradient(145deg,#182046,#0e1330);border:1px solid rgba(130,150,255,.2);color:var(--tx);border-radius:var(--br);
+ box-shadow:5px 5px 12px rgba(2,4,14,.65),-3px -3px 9px rgba(110,130,255,.07),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .08s}
+:root[data-t=nexus] .opt:active{transform:scale(.98);box-shadow:var(--sh-pressed)}
+:root[data-t=nexus] .opt.sel{background:linear-gradient(145deg,#0a1030,#101840);border-color:var(--a);color:#fff;
+ box-shadow:var(--sh-pressed),0 0 0 1px var(--a),0 0 18px rgba(25,230,255,.38)}
+:root[data-t=nexus] .opt.c{background:linear-gradient(145deg,#06281f,#0a3a2c);border-color:var(--ok);color:#eafff7;animation:nxok .9s ease-out;box-shadow:var(--sh-pressed),0 0 0 1px var(--ok),0 0 18px rgba(45,255,176,.4)}
+:root[data-t=nexus] .opt.w{background:linear-gradient(145deg,#2c0a1c,#3d0f27);border-color:var(--no);color:#ffeaf2;animation:nxno .5s ease-out;box-shadow:var(--sh-pressed),0 0 0 1px var(--no),0 0 18px rgba(255,77,141,.38)}
+@keyframes nxok{0%{transform:scale(.97)}50%{transform:scale(1.015)}}
+@keyframes nxno{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+:root[data-t=nexus] .conf .opt{border-radius:14px}
+
+/* ---------- inputs: inset wells ---------- */
+:root[data-t=nexus] input,:root[data-t=nexus] select,:root[data-t=nexus] textarea{background:#080d20;border:1px solid rgba(130,150,255,.14);color:var(--tx);border-radius:14px;
+ box-shadow:inset 3px 3px 8px rgba(0,0,0,.65),inset -2px -2px 6px rgba(110,130,255,.06)}
+:root[data-t=nexus] input:focus,:root[data-t=nexus] select:focus,:root[data-t=nexus] textarea:focus{outline:0;border-color:var(--a);box-shadow:inset 3px 3px 8px rgba(0,0,0,.65),0 0 0 2px rgba(25,230,255,.28)}
+:root[data-t=nexus] input[type=checkbox],:root[data-t=nexus] input[type=radio]{accent-color:var(--a);box-shadow:none}
+:root[data-t=nexus] details{background:linear-gradient(145deg,#111838,#0b1026);border:1px solid rgba(130,150,255,.16);border-radius:16px;box-shadow:4px 4px 10px rgba(2,4,14,.5),inset 0 1px 0 rgba(255,255,255,.05)}
+:root[data-t=nexus] summary{color:var(--a)}
+:root[data-t=nexus] .pill{border-color:rgba(130,150,255,.3);background:rgba(10,15,40,.6)}
+:root[data-t=nexus] .pill.a{color:var(--a);border-color:rgba(25,230,255,.6);text-shadow:0 0 8px rgba(25,230,255,.5)}
+:root[data-t=nexus] .pill.ok{border-color:rgba(45,255,176,.6);text-shadow:0 0 8px rgba(45,255,176,.45)}
+:root[data-t=nexus] .pill.no{border-color:rgba(255,77,141,.6)}
+:root[data-t=nexus] .bar{background:#080d20;box-shadow:inset 2px 2px 5px rgba(0,0,0,.7),inset -1px -1px 3px rgba(110,130,255,.08);height:9px}
+:root[data-t=nexus] .bar>div{background:linear-gradient(90deg,var(--a),var(--b),var(--m));box-shadow:0 0 10px rgba(25,230,255,.55)}
+:root[data-t=nexus] .mx div{background:linear-gradient(145deg,#141b3c,#0b1026);border-color:rgba(130,150,255,.14);box-shadow:var(--sh-in),4px 4px 10px rgba(2,4,14,.5)}
+:root[data-t=nexus] th,:root[data-t=nexus] td{border-bottom-color:rgba(130,150,255,.14)}
+:root[data-t=nexus] pre{background:#080d20;box-shadow:inset 3px 3px 8px rgba(0,0,0,.6)}
+
+/* ---------- floating 3D dock navigation ---------- */
+:root[data-t=nexus] nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;padding:6px;border-radius:28px;border:1px solid rgba(130,150,255,.2);
+ background:linear-gradient(180deg,#151c3e,#0a0f24);box-shadow:0 16px 32px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -6px 12px rgba(0,0,0,.35)}
+:root[data-t=nexus] nav button{position:relative;border-radius:20px;padding:6px 3px 9px;flex:1;transition:transform .1s}
+:root[data-t=nexus] nav button:active{transform:scale(.92)}
+:root[data-t=nexus] nav button.on{color:var(--a);background:linear-gradient(180deg,#080d22,#0f1738);box-shadow:inset 3px 3px 8px rgba(0,0,0,.7),inset -2px -2px 6px rgba(110,130,255,.1)}
+:root[data-t=nexus] nav button.on span{text-shadow:0 0 12px var(--a)}
+:root[data-t=nexus] nav button.on::after{content:"";position:absolute;bottom:3px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:3px;background:var(--a);box-shadow:0 0 9px var(--a)}
+
+/* ---------- home ---------- */
+.nxh{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
+.nxbr{display:flex;gap:11px;align-items:center}.nxbr b{display:block;font-size:19px;letter-spacing:.3em;color:var(--tx);text-shadow:0 0 16px rgba(25,230,255,.55);line-height:1.1}
+.nxbr span{display:block;font-size:9.5px;letter-spacing:.3em;color:var(--mu);margin-top:3px}
+.nxs{min-height:34px;display:flex;align-items:center;gap:7px;font:700 10.5px/1 inherit;letter-spacing:.18em;color:var(--ok);border:1px solid rgba(45,255,176,.4);border-radius:99px;padding:0 12px;cursor:pointer;
+ background:linear-gradient(145deg,#0f1a30,#09101f);box-shadow:3px 3px 8px rgba(2,4,14,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.nxs i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 9px var(--ok);animation:nxlive 2s ease-in-out infinite}
+@keyframes nxlive{50%{opacity:.35}}
+body[data-lite="1"] .nxs i{animation:none}
+:root[data-t=nexus] .cdq{padding-top:16px}
+.cdq small:first-child{display:block;text-align:center;letter-spacing:.2em;text-transform:uppercase;font-size:10px;color:var(--mu)}
+:root[data-t=nexus] .rm{width:78px}
+:root[data-t=nexus] .rm b{top:26px;font-size:18px;text-shadow:0 0 10px currentColor}
+:root[data-t=nexus] .rm small{color:var(--mu)}
+#cdsr,#cdsg{transition:stroke-dashoffset .9s linear}
+:root[data-t=nexus] .sess{min-height:68px}
+:root[data-t=nexus] .sess .si,:root[data-t=nexus] .qi{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:50%;font-size:21px;background:#080d20;
+ box-shadow:inset 3px 3px 7px rgba(0,0,0,.7),inset -2px -2px 5px rgba(110,130,255,.1),0 0 12px rgba(25,230,255,.14)}
+:root[data-t=nexus] .qa .qt{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+:root[data-t=nexus] .kx{border-left:0}
+:root[data-t=nexus] .kx.done{box-shadow:var(--sh-out),var(--sh-in),inset 3px 0 0 var(--ok)}
+:root[data-t=nexus] .hud-n{background:linear-gradient(145deg,#141b3c,#0b1026);border:1px solid rgba(130,150,255,.16);border-radius:16px;padding:8px 12px;box-shadow:var(--sh-in),4px 4px 10px rgba(2,4,14,.5)}
+:root[data-t=nexus] .tb .bk{border:1px solid rgba(25,230,255,.4);background:linear-gradient(145deg,#1a2350,#0e1330);color:var(--a);box-shadow:3px 3px 8px rgba(2,4,14,.6),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .08s}
+:root[data-t=nexus] .tb .bk:active{transform:scale(.9)}
+:root[data-t=nexus] .tb .chip{background:linear-gradient(145deg,var(--g1),var(--g2));border:1px solid rgba(130,150,255,.2);border-radius:16px;box-shadow:var(--sh-out),var(--sh-in);color:var(--tx)}
+:root[data-t=nexus] .tb .ti{display:inline;color:var(--a);text-shadow:0 0 10px var(--a)}
+:root[data-t=nexus] .tb .hrt{display:none}
+:root[data-t=nexus] .tb h1{color:var(--tx);text-shadow:none;letter-spacing:.06em;font-size:15px}
+
+/* ---------- splash ---------- */
+#intro .pg{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:2px solid var(--a);opacity:0;animation:nxping 1.5s .3s ease-out both;will-change:transform,opacity}
+@keyframes nxping{0%{transform:scale(.7);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+#intro .it{font-size:24px;letter-spacing:.42em;text-shadow:0 0 18px rgba(25,230,255,.6);color:var(--tx)}
+:root[data-t=nexus] #intro{background:radial-gradient(circle at 50% 42%,#1a2266,#060912 70%)}

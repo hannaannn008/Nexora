@@ -1,0 +1,27 @@
+NEXORA JEE - STAGE 3 - MODULE 4 REPORT: PARALLEL UNIVERSE SCORE (luck vs skill)
+Where: Analysis -> 01 Executive Summary -> "Parallel universe". Engine: S3.parallel(N).
+
+WHAT WAS BUILT
+- 1,000 seeded replays of the paper (same seed -> identical result every time; tested).
+- Success probability per chapter from your OTHER attempts only (this paper is left out; retests ignored because they
+  repeat questions you already saw). Chapter accuracy if >=3 other attempted questions, else subject accuracy
+  (labelled), else the question is excluded and keeps its real marks (count shown).
+- Each replay draws probabilities from a Beta distribution (uncertainty shared per chapter), then right/wrong per
+  attempted question; right = full marks, wrong = the paper's penalty. Attempted set never changes.
+- Output: P10-P90 usual range, middle, mean, histogram with your actual score marked, percentile, plain verdict
+  ("below / ordinary / above your usual level"), questions covered/excluded, number of papers learned from.
+- With no other usable attempt it says "Insufficient evidence" instead of inventing a number.
+
+VERIFIED
+- On your REAL data it correctly says insufficient evidence: you have 1 full paper + 1 retest, and retests are excluded.
+- With a synthetic second paper (in memory only) it runs: usual range 132-172, actual 122 at the 5th percentile,
+  48 questions covered, 0 excluded; results repeatable.
+NOT VERIFIED: usefulness on real multi-paper data (needs >=2 real full papers).
+
+IMPORTANT HONESTY NOTE
+The range reflects chance within YOUR measured skill on the chapters of this paper. It does not model fatigue, a
+harder paper or improvement over time; a low percentile can also mean the paper was harder than your other papers.
+
+WHAT TO DO NEXT
+1. Take or import a second FULL paper; this module then switches on automatically for both papers.
+2. Stage 4's Mock DNA and Brain Clock will add stamina/fatigue explanations to the "unlucky day" verdict.

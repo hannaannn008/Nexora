@@ -1,0 +1,32 @@
+MODULE 11 - Stage 4 module 4 - B7 MISTAKE AUTOPSY
+=================================================
+BUILT
+- s4-autopsy.js (engine), s4-autopsy-ui.js (screen + viewer line), styles/s4-autopsy.css. Subsection "J - Mistake autopsy" inside 04 Mistake Intelligence
+  (adds itself to AN_SECS -> picker, prev/next, search, t20). Search: index keywords only (AL entry "autopsy").
+- Tap a wrong question (list = wrong answers, costliest first; checkbox adds unattempted ones; Previous/Next walk the list) and get:
+  1 What happened (MEASURED): marks lost (incl. negative penalty), active time vs your median, visits, answer changes, marked, "first saved answer was right".
+  2 Cause of death (INFERRED, or CONFIRMED if you confirmed it): the app's EXISTING classifier IC.err.effective - no new classifier; names the rule that fired and its
+    reliability; "no rule matched" is shown honestly instead of guessing. Plus a fixed, rule-keyed suggestion ("What to do about it").
+  3 Forgotten formula? Link to Recall: recall items with the SAME subject + chapter name (same topic ranked first), weakest first, with YOUR recall record
+    (recalled x of y, last seen, retention now). It is an association by chapter name, not proof a formula was needed - the screen says so.
+  4 Similar-trap warning: other questions you missed with the same cause in the same chapter (Repeating trap >=2, Seen once before =1, Common pattern >=5 in other chapters,
+    otherwise none); fewer than 5 distinct missed questions on record = "insufficient history", no claim. Also lists how this same question went in your other attempts
+    (full / retest, never averaged across conditions) and flags "Missed again".
+- Enlarged question viewer: extra "Autopsy" line (cause) + "Open autopsy" button that closes the viewer and lands on the autopsy.
+- Read-only: attempts, vault, recall memory and your confirmations are unchanged (checked byte-for-byte).
+
+VERIFIED (headless Chromium, real bundled backup)
+- t48_mistake_autopsy.py 30/30: list = 14 wrong (27 unattempted extra), sorted; marks lost; cause identical to IC.err.effective; cache; correct question has no autopsy;
+  recall link counts recomputed independently (chapter with 18 recall items: 11 practised, 7 never recalled; 12 of 14 misses link, 2 honestly report "no recall item shares the chapter");
+  screen, row switching, Next, include-unattempted, viewer line + button, picker, data untouched, no overflow and no tiny targets at 320/390/768, search ("mistake autopsy", "autopsy", "similar trap"), no page errors.
+- Regression: t20 67 subsections x3 widths PASS; t47 45/45; t45 39/39; t46 86/86; t40, t42, t43 no failures.
+
+NOT VERIFIED / LIMITS (be honest)
+- On the real paper every miss gets trap level "none" (only 1 full paper + 1 retest on record), so Repeating / Seen / Common warnings were only exercised through the code paths, not on real multi-paper data.
+- The Recall link depends on chapter names being identical in the paper and in the recall bank; 2 of 14 misses (e.g. Physics - Surface Tension) have no matching recall item.
+- Recall numbers are today's state (the app keeps only the latest recall record per item), so the autopsy cannot say what recall looked like on exam day.
+- The search phrase "cause of death" does not find the screen (the words "cause"/"of" are handled by the search engine's intent rules, which were left untouched); "autopsy" and "similar trap" do.
+- Trap thresholds (>=2 / 1 / >=5, min 5 distinct misses) and the fixed advice texts are display rules, not statistically validated. Report export does not include the autopsy yet.
+- No real phone / APK test.
+
+NEXT: Stage 4 module 5 = A5 Brain Clock (then A6 Panic Drill, A7 Rival Twin, A10 Nemesis, B8 Ghost ladder).

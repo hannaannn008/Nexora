@@ -1,0 +1,36 @@
+NEXORA JEE - STAGE 3.5 - MODULE 7 REPORT: POST-EXAM QUESTION PANEL + ENLARGED VIEWER (request N1)
+Files: www/js/qp-ui.js, www/styles/qp.css (new), index.html (css + script tag). Existing Question explorer is untouched.
+Tests: tests/t43_qpanel.py (39/39 PASS) on the real bundled paper (75 questions: 34 correct, 14 wrong, 27 not attempted, 3 marked).
+
+WHERE TO FIND IT
+- After a test ends you land on the analysis; the header has a "Question panel" button (also on every old attempt's analysis).
+
+WHAT WAS BUILT
+- ONE panel with every question of the paper. Status uses a symbol AND a word (never colour alone):
+  ✔ Correct, ✘ Wrong, — Not attempted, plus ⚑ Marked for review. Counts on top reconcile with the analysis numbers.
+- Filters: subject tabs (All/Physics/Chemistry/Mathematics) and status chips (All, Correct, Wrong, Not attempted, Answered,
+  Marked), each with its live count. Grid view (numbered tiles grouped by subject) and List view (chapter + time per row).
+  The last question you viewed is highlighted when you return to the panel.
+- Tap any question: it opens ENLARGED full screen with the question image (or text), your answer, correct answer,
+  time, visits/answer changes, marked flag, chapter/topic and the solution when the paper has one.
+- INSIDE the enlarged view: Next / Previous buttons (no closing and reopening), swipe left/right, keyboard arrows,
+  a jump strip of neighbouring question numbers, "n of N" with the active filter name (so with "Wrong" selected,
+  Next goes to the next WRONG question). Next/Previous are disabled at the ends. Tap the image or the Zoom button to
+  magnify (scrolls inside the frame); no page overflow.
+- Back closes the viewer first (you are back on the panel), the next Back goes to the analysis. X and Esc work too.
+- Read-only: it changes no data, scores or schedules.
+
+VERIFIED (headless Chromium, 320/390/768 px)
+- Counts = analysis numbers; grid shows all 75; each filter and each subject count matches the engine; every tile has a
+  symbol+word label; viewer is full screen; image loads; Previous/Next/last-position/disabled states; strip jump; keyboard;
+  touch swipe; zoom on/off; Back closes viewer then leaves panel; X closes viewer; list mode; no overflow at 3 widths;
+  no page errors. Regression suites listed in MODULE_6 all PASS.
+
+NOT VERIFIED
+- Real phone touch feel (swipe threshold 70 px), pinch-zoom inside the Android WebView, other 4 themes (checked in Nexora Quantum).
+- Legacy fallback analysis screen (shown only if the new analysis cannot build) has no panel button.
+
+WHAT TO DO NEXT
+1. Try it on your phone: finish or open a test > Question panel > tap a wrong question > use Next/Previous and swipe.
+2. Tell me if you want extras: classify the mistake inside the viewer, star/+Revise button, or "only show this chapter".
+3. Next module (Stage 4, module 1): Auto-Confidence from behaviour (feeds Replay Theater, Mock DNA, Mistake Autopsy).

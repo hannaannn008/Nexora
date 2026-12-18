@@ -1,0 +1,22 @@
+# Test report (automated, headless Chromium, phone + tablet sizes)
+
+PASSED (all assertions in tests/): v1→v2 migration keeps attempts/memory/uq/settings identical · session engine, 10-min retry, queues, verified-only · flashcards (tap/swipe/vertical-scroll guard) · Speed-Blitz · Organic arena · retention check · planner · manual mocks · editor + image attach + CSV/JSON import (dup/invalid) · full backup/restore (replace, merge, legacy, invalid, undo, share-sheet path mocked) · notifications scheduling + timezone re-apply (plugin mocked) · PDF formula sheets (qpdf-valid) · no horizontal overflow on any screen/theme at 360 & 820 px.
+JEE EXAM ARENA: bundled 75-question paper (images cropped from your PDF, answers from its key) · NTA states (not visited / not answered / answered / marked / answered+marked), Save&Next, Save&Mark, Mark&Next, Clear, Back/Next, palette, subject tabs, keypad, zoom, instructions, paper view, submit summary · scoring equals independently computed expected score (+4/−1) · per-question active time, visits, answer history · background time excluded (300 s away → ≈10 s counted) · autosave + resume after reload · auto-submit at time-up · pause (practice) · Android-back protection modal · portrait/landscape · ZIP import: valid, corrupt, missing manifest/key, count mismatch, missing image, bad answer (+manual correction), no-key (excluded from scoring), duplicate blocked by fingerprint, several papers at once · retests (wrong/unattempted/marked/difficult/complete/chapter/topic, cross-paper, shuffle) without touching originals · analysis tabs, what-if, diagnostics, heatmaps, cross-attempt comparison · Question Vault · Intelligence profile · backup/restore including papers, images, attempts, retests.
+INORGANIC LAB: pack validation (garbage ZIP, missing image, count mismatch, bad answers), duplicate pack blocked, JSON-with-embedded-images pack, drills show question figures/graphs/tables and explanation figures, spaced scheduling + vault, backup restore keeps figures, pack deletion removes questions and images.
+AI layer: tested ONLY against mocked Gemini/Groq servers (request shape, routing, caching, 429 fallback/cool-down, 401, offline, blocked during exam, batch = 1 request).
+Performance: 7 heaviest screens render in 3–17 ms with 12 stored attempts × 75 questions.
+
+NOT TESTED / LIMITATIONS (be aware)
+* Never run on a real Android device: share-sheet saving, local notifications, haptics, fullscreen, hardware back are verified only through simulated plugins/events.
+* Live Gemini/Groq calls were not possible (no internet in the build environment). The “AQ.” style Gemini key is routed to Google’s Vertex-AI-express endpoint; if the service rejects the key the app shows the error and keeps all local analysis.
+* No in-app PDF renderer: original PDFs are stored and can be shared/opened externally; the exact question images are what the exam shows.
+* Exam clock uses the device clock (changing system time mid-exam would affect it). Language selector lists only languages a package provides (English).
+* ZIP packages compressed with deflate need Android WebView DecompressionStream (Chrome 80+).
+* Difficulty is shown only when a package or you supply it; error classification is rule-based and labelled “probable”. No percentile/AIR prediction is made.
+* The native home-screen widget is not included.
+* The two API keys you pasted in chat are NOT in the code/zip: enter them in JEE EXAM ARENA → Settings (stored only on the device, excluded from backups). Because they were pasted in a chat, regenerate them when convenient.
+
+## Part 1 addendum (v5-part1 build 2)
+FIXED: the 7-section analysis navigation was a <nav> element, so the app's bottom-bar CSS pinned it to the bottom of the screen over the content (all themes). It is now a normal in-page element (div role="navigation").
+Verified (tests/t21_part1_untested.py, headless Chromium, simulated): export HTML + JSON download, valid files, fake Gemini/Groq keys and a private setting NOT present in either file, export Cancel; all 8 filter boxes; Decision Replay subject / question / event filters and empty state; exclude-interrupted engine logic (paused mock left out only when ON, never deleted).
+NOT yet re-verified after the nav fix: confirm-cause dropdown save/clear (the persistence check in t21 matched the legend pill, so it is unreliable), exclude-interrupted checkbox UI, legacy deep links, all 5 themes. Real Android device: not tested.

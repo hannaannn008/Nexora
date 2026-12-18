@@ -1,0 +1,158 @@
+NEXORA - MODULE 15: MORNING AWAKENING & DUA SYSTEM + ADAPTIVE SMART WAKE-UP ENGINE
+==================================================================================
+Delivered: nexora-jee-morning-awakening.zip  +  colab_build_apk.ipynb  (this file is also inside the zip: reports/)
+Nothing existing was removed or rewritten. Existing code touched in only 3 places:
+  1. www/index.html      - 1 stylesheet + 4 script tags added
+  2. www/js/back-guard.js - 1 line: while the alarm screen is open, Android Back is handled by the alarm (not the app)
+  3. build_apk.sh        - one block that copies the native alarm module into the generated Android project
+
+
+1. WHAT YOU GET
+---------------
+More -> "Morning Awakening" (new tile). Inside:
+  Alarm Settings   - alarm on/off, ANY alarm time, repeat days, next-alarm text, ringtone list,
+                     vibration, failsafe, permission/health check, test alarm
+  Manage Duas      - add / edit / delete / enable, drag-and-drop (or arrows) ordering, Arabic, transliteration,
+                     English, repetitions, hold seconds, theme, button position + design, gallery image with
+                     opacity / position / overlay / text-contrast / text-size sliders, per-dua preview
+  Smart Wake-Up    - adaptive ON/OFF, hostel mode, 3 audio profiles (fully editable), initial/max volume,
+                     non-response time, ramp up/down durations, sensitivity, silent-when-awake, vibration reminder,
+                     simulation (normal / time x3 / time x6 with a live state panel)
+  Countdown & Look - exam name, session, date (follows your existing Settings target date, or custom), start date,
+                     time zone (Asia/Kolkata default), triple-tap speed, 4-second entry window, default hold seconds,
+                     Arabic font, English font, text size, calm-motion switch, previews
+  Morning history  - mornings completed, streak, total holds, previous dates, 123-message library + your own messages
+
+Your latest requests
+  * Ringtone: your loud.mp3 is built into the app (res/raw/loud.mp3) and is the default.
+  * Add ringtones: "+ Add ringtone from this device" (any MP3/M4A/OGG/WAV up to 25 MB, it is test-decoded before saving).
+  * Delete ringtones: trash button on each added tone (tap twice to confirm). If the selected tone is deleted the alarm
+    falls back to loud.mp3. The built-in loud tone and the device default tone cannot be deleted (safety net).
+  * Alarm time: any hour/minute, any days; changing it re-books the Android alarm immediately.
+  * Huge vibration: default strength "Maximum" = near-continuous full-amplitude pulses (1.5 s on / 0.12 s off / 1.5 s /
+    0.12 s / 2.4 s), alarm usage so it is not dropped by silent mode. Strong and Gentle are also available.
+
+
+2. THE MORNING SEQUENCE (as specified)
+--------------------------------------
+Stage 1  Alarm starts -> JEE countdown (Basmala, "JEE MAIN 2027 . SESSION 1", ring, days, HRS/MIN, date,
+         % of runway spent, daily line). Days/hours are computed live in Asia/Kolkata; nothing is hardcoded.
+Stage 2  Triple-tap anywhere (exactly 3; a 4th tap cancels; visual dots + ripple per tap) -> Dua section.
+Stage 3  Volume drops and Dua 1 appears; a 4-second window starts (thin bar on top).
+         No hold started in time -> back to the countdown, alarm climbs again (never stops).
+Stage 4  Press and hold the circle (5 s default). Ring fills; early release cancels and resets.
+         After 100% it shows a tick and "release"; the next screen appears ONLY when you release.
+Stage 5  All duas in order. Dua 4 and Dua 5 need 3 separate holds each ("REPETITION 2 OF 3").
+         Total shown as "Morning remembrance: 3 / 9 interactions completed".
+Stage 6  Final screen: "Alhamdulillah. Your morning remembrance is complete." + days to exam + date +
+         the day's message + START MY DAY.
+Stage 7  START MY DAY stops the alarm completely, releases audio, records the morning, returns to Home.
+Emergency stop: small button on the countdown screen - hold 8 seconds (does not record a morning).
+Back button: inside a Dua it returns to the countdown (alarm keeps going, progress kept); on the countdown and final
+screens it does nothing, so a half-asleep Back press cannot kill the alarm.
+
+Default Dua layout: D1 bottom-centre sunrise window | D2 bottom-right Islamic geometry | D3 bottom-left cream & gold |
+D4 centre-lower nature | D5 bottom-centre mosque silhouette with the ornate ring. The button sits in its own zone
+below a scrolling text area, so it can never cover the Arabic or the translation (verified in tests at 390x844,
+320x568 and 780x360 landscape, including the longest dua).
+Dua 1 transliteration is from your reference image. Duas 2-5 have none because you gave none (edit to add).
+
+
+3. ADAPTIVE ENGINE (one authoritative controller)
+-------------------------------------------------
+Lives in the native foreground service (MwAlarmService + MwEngine). The web screens only REPORT evidence
+(tap, tripleTap, enterDua, holdStart, holdAbandon, holdComplete, duaAdvance, leaveDua, entryTimeout).
+So it keeps working if the screen is off or the WebView is paused. Volume is the app's own player gain only; the
+tablet's media volume is never touched. No microphone, camera or sensors. It classifies interaction patterns only;
+it does not detect sleep.
+
+State  Meaning                    Default target (Quiet hostel profile)
+A      Gentle wake-up             starts 10%, rises to 35% over 5 s
+B      Possibly awake             falls to 10% (reduction takes ~2.5 s at full scale)
+C      Awake confirmed            fades to 0% (vibration also stops, both optional)
+D      Possible return to sleep   after 15 s without a meaningful interaction: 0->20% over 10 s, ->35% over 10 s
+E      Repeated non-response      keeps climbing to your maximum (80% quiet profile) over 90 s, never a jump
+
+Evidence weights: random tap +4 (weak, does not reset the idle clock) | triple-tap +20 | enter Dua +25 |
+start hold +8 | complete hold +30 | next dua +15 | abandoned hold -8 | confidence decays 2/s when idle.
+"Confirmed" needs confidence >= 60 (sensitivity slider 40-90) => triple-tap + enter + one completed hold. A single
+accidental touch therefore can never silence the alarm. Three abandoned holds in 30 s halve the patience time.
+Profiles: Quiet hostel (default), Balanced, Strong wake-up - all values editable. Adaptive OFF = classic behaviour
+from your first prompt (35% -> 100% in 5 s, 30% inside the Dua section, back to max in 5 s after a timeout).
+I simulated the state machine offline (no-response, engage-then-stop, random tap, entry timeout, strong profile):
+all behave as above and the largest volume step per 50 ms tick is 1.6% (no jumps).
+
+
+4. RELIABILITY DESIGN
+---------------------
+AlarmManager.setAlarmClock (exact, Doze-proof, shows the alarm icon) -> receiver -> foreground service (media playback)
++ full-screen-intent notification that wakes/unlocks-view the screen over the lock screen.
+Boot / app update / time change / time-zone change / exact-alarm permission change -> schedule restored.
+A real session interrupted by a reboot (<90 min) is resumed with the same session id.
+App swiped away: alarm still fires and plays (service). Session recovery: dua progress is saved after every
+completed hold; reopening the same session resumes at the exact dua and repetition, never restarts.
+Duplicate-start protection (one player only). Audio focus requested with alarm usage. Wake lock held while ringing.
+Failsafe: a forgotten alarm auto-stops after 120 min (editable 10-240) to protect the battery.
+If the system alarm volume is exactly 0 at ring time the alarm stream is lifted to ~50% (switchable; media stream never).
+Fallback chain: chosen ringtone -> loud.mp3 -> device alarm tone. If the service cannot start, a loud full-screen
+notification is posted instead.
+Permissions requested: notifications (Android 13), exact alarms, full-screen intent, vibrate, boot, wake lock,
+foreground service. The Alarm Settings page shows a green/amber check for each, with buttons that open the right
+Android settings page. Nothing is claimed as guaranteed.
+
+
+5. HONEST LIMITS - READ BEFORE TRUSTING IT
+------------------------------------------
+* NOT VERIFIED ON A REAL DEVICE. I could not build or run Android here. What WAS tested (headless Chromium, mocked native
+  bridge, 42 checks, all passing): every settings screen, alarm time push, ringtone add (chunked upload) and delete,
+  countdown maths, triple-tap vs single/4 taps, 4-second timeout, early-release cancel, release-to-advance, all 9 holds,
+  repetition counters, button/text overlap in portrait/small/landscape, session recovery, final screen, stats, preview
+  records nothing, persistence after reload. The adaptive maths was simulated separately.
+  The ~900 lines of Java (service, engine, scheduler, receivers, plugin) have NOT been compiled or run - there is no Java
+  compiler in my environment. They were reviewed line by line and use only standard APIs, but a first Colab build can
+  still report a compile error. If it does, send me the lines from:  !grep -n -i "error" /content/build.log | head -40
+* Your Lenovo Tab M8 may have NO vibration motor (most tablets do not). The app checks and will show a warning; then
+  "huge vibration" is physically impossible and sound + screen do the waking.
+* Some tablets (and Android 14+) block exact alarms / full-screen screens by default - use the checks on the Alarm page.
+  Battery optimisation "Unrestricted" for this app is strongly recommended.
+* Arabic font: no Arabic font file could be bundled offline here. It uses the Naskh/Kufi fonts already installed on
+  Android (Noto Naskh Arabic on Lenovo/Android 13). Diacritics render correctly with it.
+* Opening the full-screen alarm over the lock screen needs the screen to be launched by the system; on some OEM builds the
+  screen shows as a heads-up notification you must tap. Test it once with the screen off (see below).
+* Android may limit one-shot background media-service starts after a reboot on Android 15+; the schedule is still restored,
+  and Android 13 (your tablet) is fine.
+* I could not match the visual references pixel-for-pixel; the countdown follows your dark-green reference, the duas follow the
+  cream/gold/lantern mood (sunrise window, geometry, nature, mosque silhouette themes drawn as light vector art).
+
+
+6. WHAT TO DO NEXT (in order)
+-----------------------------
+1. Colab: open colab_build_apk.ipynb, run cell 1 (upload nexora-jee-morning-awakening.zip), then cells 2-4.
+   Install the APK over your current app (same package, your data stays).
+2. Open More -> Morning Awakening -> Alarm Settings. Allow notifications. Tap every amber "Allow/Open" button until
+   all rows are green (exact alarms, full-screen, battery "Unrestricted"). Check the vibration line.
+3. Set your wake-up time, tick the days, pick the ringtone (loud.mp3 is selected by default). Optionally add one of your own.
+4. Smart Wake-Up -> try "Time x3": watch the live panel go A -> B -> C (silent) -> stop touching -> D -> E.
+5. Test the real thing: set the alarm 2 minutes ahead, lock the screen, swipe the app away, wait. Confirm: it rings
+   gently, lights the screen, triple-tap works, holds work, final screen, START MY DAY stops everything.
+6. Reboot the tablet with an alarm set, then check Alarm Settings shows "Next: ..." (schedule restored).
+7. Run it for 3 mornings next to a normal backup alarm before depending on it for exam days.
+8. Tell me what felt wrong (volumes, timings, screens) and I will tune the profiles.
+Possible next modules: optional dua audio recitation; weekday/exam-day alarm profiles; Quran-style page-turn animation
+between duas; home-screen widget showing the countdown.
+
+
+7. FILE MAP
+-----------
+www/js/mw-data.js      default duas, 30 daily lines, 123 motivation messages (no invented Quran/hadith quotes)
+www/js/mw-core.js      settings model (S.mw), countdown maths, message rotation, steps, stats, native bridge
+www/js/mw-session.js   full-screen countdown / dua / final experience, triple-tap, hold, emergency stop, recovery
+www/js/mw-ui.js        all settings screens, ringtone add/delete, drag-and-drop, permission health card
+www/styles/mw.css      styles (alarm classes are prefixed to avoid clashing with the existing .cd / .hb styles)
+native/android/java/   MwAlarmService (single audio+vibration controller), MwEngine (adaptive state machine),
+                       MwScheduler, MwAlarmReceiver, MwBootReceiver, MwRingtones, MwPlugin, MwCfg, MainActivity
+native/android/res/raw/loud.mp3          your ringtone
+native/android/patch_manifest.py         adds permissions/service/receivers to the generated manifest
+tests/t60_morning.py                     the 42-check headless test
+Message rotation: deterministic by local date, never the same message two days in a row, a full pass of the library
+before any repeat; add your own lines in Morning history.

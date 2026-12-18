@@ -1,0 +1,33 @@
+NEXORA JEE - STATUS AFTER STAGE 3
+Delivered: nexora-jee-stage3.zip (all previous work kept; new files only: s3-engines.js, s3-ui.js, s3.css, t40/t41 tests, reports/).
+Existing renderers were wrapped (anSum, anNav, R, regViews, P6.items), not rewritten.
+
+DONE: 1 Universal Command Search | 2 Marks Leak Report | 3 Black Box Crash Report | 4 Parallel Universe Score | 5 Time Machine Score
+Each has its own report file in /reports.
+
+TESTS (headless Chromium, real bundled backup)
+- t40_stage3.py: search acceptance tests, all 4 new subsections, fix-it buttons, star/revise, revision list,
+  320/390/768 px overflow, no page errors ........ PASS
+- t41_s3_parallel.py: Parallel Universe + Time Machine with a synthetic second paper ...... PASS
+- Regression: t20 (63 analysis subsections x 3 widths), t22 (Part 6), t32 (Part 2), t33 (Part 3) ........ PASS
+
+NOT VERIFIED
+- Real Android phone / APK build; Web Speech voice search inside the WebView.
+- Themes other than Nexora Quantum (visual check only there).
+- Black Box trigger chain and Parallel Universe on real data: your backup has 1 full paper + 1 retest, so the engines
+  correctly say "insufficient evidence" / "no clear chain" where they should. Add a second full paper to see them live.
+- Phone Back-gesture closing the search panel is implemented via the history API; confirm on device.
+
+THINGS I NOTICED
+- Your first idea list mentioned "28 Jan" vs "23 Jan Shift 2": the data and report name both say 23 Jan Shift 2; I found no
+  inconsistency in this build.
+- The Maths 13/100 in 77 min example appears in older screenshots; this backup is a different paper, so it was not used.
+
+NEXT STAGE (Stage 4 - more analysis wow), suggested build order
+1. Auto-Confidence from behaviour (sure/guess/overconfident, no clicking) - small, feeds everything below.
+2. Exam Replay Theater (scrubbable timeline, danger zone).
+3. Mock DNA Fingerprint (radar per mock, compare).
+4. Mistake Autopsy (tap a wrong question -> cause, formula, similar traps).
+5. Brain Clock, Panic Drill, Rival Twin, Nemesis Mock, Rank Ladder Ghost.
+Then Stage 5 memory (formula marks value, forgetting curve, forecast), Stage 6 design system + Command Center.
+Say "go Stage 4" (or pick another order) and I will continue; a report file follows every module again.
