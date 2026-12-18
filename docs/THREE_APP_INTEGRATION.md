@@ -72,15 +72,16 @@ A JARVIS intervention is a user-visible prompt only. Hold Fast remains responsib
 - JARVIS must not silently launch activities in the background, force-stop apps, or bypass Android permission boundaries.
 - Neither app should accept unrestricted command strings from JARVIS.
 
-## 6. Optional Nexora performance summary
+## 6. One-time user-confirmed Nexora performance summary
 
-A separate, explicit opt-in may expose aggregate data only:
-- number of completed full-length real-PYQ mocks in a selected period;
-- subject-level aggregate marks/accuracy;
-- weakest chapter identifiers and bounded trend labels;
-- timestamp and provenance marker.
+Arena → Chapters exposes a manual share action. The user must confirm before each share. The payload contains only:
+- count of eligible full-length, timed, uninterrupted real-PYQ attempts;
+- latest score/max and latest attempt timestamp;
+- average score percentage over up to the latest three eligible attempts;
+- subject-level marks/accuracy aggregates;
+- up to three sufficiently evidenced weakest chapter summaries.
 
-Custom and unclassified papers must remain excluded from real-PYQ aggregates. No question-level content, answer keys, raw response logs, or free-text notes leave Nexora. Estimated percentiles must be labelled estimates and never presented as NTA results.
+Custom, unclassified, part, practice, retest and interrupted attempts are excluded. No question text, options, answers, raw attempt logs, notes or memory content leave Nexora. JARVIS stores the summary locally and may include it in prompts sent to the user's configured AI backend when they chat. The user can clear it in JARVIS. Never infer or fabricate an NTA percentile from mock marks.
 
 ## 7. Sentinel operating policy
 
