@@ -26,7 +26,7 @@ jobs:
           else
             echo "web_source=false" >> "$GITHUB_OUTPUT"
           fi
-          if [[ -f build_apk_ci.sh ]]; then
+          if [[ -f native/android/patch_manifest.py && -d www && -f package.json ]]; then
             echo "android_source=true" >> "$GITHUB_OUTPUT"
           else
             echo "android_source=false" >> "$GITHUB_OUTPUT"
@@ -101,10 +101,6 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: latest
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
       - name: Build APK
         run: bash build_apk_ci.sh
       - name: Upload debug APK
