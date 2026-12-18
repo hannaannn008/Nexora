@@ -26,6 +26,6 @@ The original project uses the build scripts and Colab workflow included in the s
 
 - Repository initialized.
 - Three-app ownership contract added.
-- Colab source-import workflow is being added.
+- Colab source-import notebook is committed; the full source archive still needs to be pushed by running it once.
 - Nexora-to-JARVIS status publisher exists in the working source copy, but the receiver and signed-app interoperability test are not yet complete.
 - No end-to-end three-app test is claimed yet.
