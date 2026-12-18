@@ -11,6 +11,27 @@ permissions:
   contents: read
 
 jobs:
+  detect-source:
+    name: Detect imported Nexora source
+    runs-on: ubuntu-latest
+    outputs:
+      web_source: ${{ steps.detect.outputs.web_source }}
+      android_source: ${{ steps.detect.outputs.android_source }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        run: |
+          if [[ -f tests/test_pyq_classification.js ]]; then
+            echo "web_source=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web_source=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -f build_apk_ci.sh ]]; then
+            echo "android_source=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "android_source=false" >> "$GITHUB_OUTPUT"
+          fi
+
   migration-notebook:
     name: Validate source-import notebook
     runs-on: ubuntu-latest
@@ -44,7 +65,8 @@ jobs:
 
   web-tests:
     name: JavaScript validation
-    if: hashFiles('tests/test_pyq_classification.js') != ''
+    needs: detect-source
+    if: needs.detect-source.outputs.web_source == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -64,7 +86,8 @@ jobs:
 
   android-debug:
     name: Build Android debug APK
-    if: hashFiles('build_apk_ci.sh') != ''
+    needs: detect-source
+    if: needs.detect-source.outputs.android_source == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
