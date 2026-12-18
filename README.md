@@ -12,7 +12,7 @@ The apps remain separate Android applications. No shared database is permitted.
 
 ## Source migration
 
-This repository was created separately from the original Colab-built Nexora project. Use the Colab migration notebook in `tools/colab_import_nexora.ipynb` to import the complete source archive into this repository. The notebook keeps credentials out of notebook output and excludes generated build folders, local secrets, and keystores.
+This repository was created separately from the original Colab-built Nexora project. Run the [Colab migration notebook](https://colab.research.google.com/github/hannaannn008/Nexora/blob/main/tools/colab_import_nexora.ipynb) and upload the latest `Nexora-Sentinel-Bridge-source.zip`. It clones this repository, filters secrets/caches/build outputs, and pushes the complete source. See [GITHUB_MIGRATION.md](GITHUB_MIGRATION.md) for the exact process.
 
 ## Integration contract
 
@@ -24,8 +24,7 @@ The original project uses the build scripts and Colab workflow included in the s
 
 ## Current status
 
-- Repository initialized.
-- Three-app ownership contract added.
-- Colab source-import notebook is committed; the full source archive still needs to be pushed by running it once.
-- Nexora-to-JARVIS status publisher exists in the working source copy, but the receiver and signed-app interoperability test are not yet complete.
-- No end-to-end three-app test is claimed yet.
+- Repository initialized with the architecture contract and Colab source-import notebook.
+- The source archive includes a signature-permission Nexora -> JARVIS recall publisher, strict daily payload validation, PYQ provenance filtering, and tests.
+- The JARVIS receiver and Sentinel AI integration are implemented in JARVIS PR #8; CI has passed, but same-certificate release and device interoperability tests remain.
+- Full Nexora source import is still a one-time owner-authorized Colab push; the connected GitHub integration cannot push the 20 MB mixed text/binary ZIP directly.
