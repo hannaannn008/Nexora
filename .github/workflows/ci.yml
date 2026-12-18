@@ -27,6 +27,8 @@ jobs:
         run: node tests/test_nexora_sentinel_status.js
       - name: Test Android bridge contract
         run: node tests/test_nexora_signature_bridge.js
+      - name: Test user-approved PYQ performance summary
+        run: node tests/test_nexora_performance_summary.js
 
   android-debug:
     name: Build Android debug APK
