@@ -6,7 +6,7 @@ Nexora is the source of truth for JEE mock-test data, question-level results, ch
 
 - **Nexora** owns mock tests, answer/result records, chapter analytics, and recall-session completion.
 - **Hold Fast** owns the timetable, missions, focus sessions, app restrictions, and enforcement policy.
-- **JARVIS** is the AI Sentinel: it observes permitted device-usage signals, coordinates the other two apps, detects distraction/inactivity, gives brief interventions, and reports accountability. It is not a JEE doubt-solving tutor.
+- **JARVIS** is the AI Sentinel: it observes permitted device-usage signals, coordinates the other two apps, detects sustained distraction using permitted app-usage signals, gives brief interventions, and reports accountability. It is not a JEE doubt-solving tutor.
 
 The apps remain separate Android applications. No shared database is permitted.
 
