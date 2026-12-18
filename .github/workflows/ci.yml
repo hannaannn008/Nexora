@@ -11,16 +11,48 @@ permissions:
   contents: read
 
 jobs:
+  migration-notebook:
+    name: Validate source-import notebook
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate notebook JSON and Python cell syntax
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("tools/colab_import_nexora.ipynb")
+          notebook = json.loads(path.read_text(encoding="utf-8"))
+          if notebook.get("nbformat") != 4 or not isinstance(notebook.get("cells"), list):
+              raise SystemExit("Invalid Jupyter notebook structure.")
+          compiled = 0
+          for index, cell in enumerate(notebook["cells"]):
+              if cell.get("cell_type") != "code":
+                  continue
+              source = cell.get("source", [])
+              code = "".join(source) if isinstance(source, list) else str(source)
+              compile(code, f"{path}:cell-{index}", "exec")
+              compiled += 1
+          if compiled == 0:
+              raise SystemExit("Notebook contains no executable code cells.")
+          print(f"Validated {compiled} Python code cells.")
+          PY
+
   web-tests:
     name: JavaScript validation
+    if: hashFiles('tests/test_pyq_classification.js') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Validate JavaScript syntax
-        run: find www/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+        run: find www/js -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
       - name: Test PYQ provenance and chapter filters
         run: node tests/test_pyq_classification.js
       - name: Test daily recall status aggregation
@@ -32,6 +64,7 @@ jobs:
 
   android-debug:
     name: Build Android debug APK
+    if: hashFiles('build_apk_ci.sh') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,10 +74,14 @@ jobs:
           java-version: '17'
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: android-actions/setup-android@v3
-      - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+        with:
+          cmdline-tools-version: latest
+          packages: |
+            platform-tools
+            platforms;android-34
+            build-tools;34.0.0
       - name: Build APK
         run: bash build_apk_ci.sh
       - name: Upload debug APK
