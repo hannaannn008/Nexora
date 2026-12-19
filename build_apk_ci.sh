@@ -66,7 +66,20 @@ fi
 cd android
 chmod +x ./gradlew
 if [[ "$BUILD_VARIANT" == "release" ]]; then
-  ./gradlew assembleRelease --no-daemon --stacktrace
+  GRADLE_TASK="assembleRelease"
 else
-  ./gradlew assembleDebug --no-daemon --stacktrace
+  GRADLE_TASK="assembleDebug"
 fi
+
+# Maven Central can temporarily return HTTP 429 during hosted CI builds.
+for attempt in 1 2 3; do
+  if ./gradlew "$GRADLE_TASK" --no-daemon --stacktrace; then
+    exit 0
+  fi
+  if [[ "$attempt" -lt 3 ]]; then
+    echo "Gradle build failed on attempt $attempt; retrying after transient repository failures."
+    sleep $((attempt * 20))
+  fi
+done
+echo "Gradle build failed after three attempts." >&2
+exit 1
