@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# GitHub Actions Android debug build; Colab users should continue using build_apk.sh.
+# GitHub Actions Android build; Colab users should continue using build_apk.sh.
+# Set NEXORA_BUILD_VARIANT=release to create a release APK with the shared owner key.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
@@ -35,6 +36,37 @@ python3 make_icons.py
 npx cap sync android
 printf 'sdk.dir=%s\n' "$ANDROID_HOME" > android/local.properties
 
+BUILD_VARIANT="${NEXORA_BUILD_VARIANT:-debug}"
+if [[ "$BUILD_VARIANT" == "release" ]]; then
+  : "${ANDROID_KEYSTORE_PATH:?ANDROID_KEYSTORE_PATH is required for release builds}"
+  : "${ANDROID_KEYSTORE_PASSWORD:?ANDROID_KEYSTORE_PASSWORD is required for release builds}"
+  : "${ANDROID_KEY_ALIAS:?ANDROID_KEY_ALIAS is required for release builds}"
+  : "${ANDROID_KEY_PASSWORD:?ANDROID_KEY_PASSWORD is required for release builds}"
+  cat >> android/app/build.gradle <<'GRADLE'
+
+android {
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+            storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+            keyAlias System.getenv('ANDROID_KEY_ALIAS')
+            keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+}
+GRADLE
+fi
+
 cd android
 chmod +x ./gradlew
-./gradlew assembleDebug --no-daemon --stacktrace
+if [[ "$BUILD_VARIANT" == "release" ]]; then
+  ./gradlew assembleRelease --no-daemon --stacktrace
+else
+  ./gradlew assembleDebug --no-daemon --stacktrace
+fi
